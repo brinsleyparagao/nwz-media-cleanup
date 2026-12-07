@@ -3,7 +3,7 @@
  * Plugin Name:       NIBWOZ Media Cleanup
  * Plugin URI:        https://github.com/brinsleyparagao/nwz-media-cleanup
  * Description:       Finds orphan files in the uploads folder, such as copies left by removed image converters, and removes them safely through a quarantine.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Brinsley Aragão / NIBWOZ
@@ -20,7 +20,7 @@ namespace NIBWOZ\MediaCleanup;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const FILE    = __FILE__;
 
 require_once __DIR__ . '/includes/Core.php';

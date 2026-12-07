@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ Media Cleanup 1.0.0\n"
+"Project-Id-Version: NIBWOZ Media Cleanup 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/brinsleyparagao/nwz-media-cleanup/issues\n"
 "Last-Translator: Brinsley Aragão <brinsleyparagao@gmail.com>\n"
 "Language-Team: Português do Brasil\n"

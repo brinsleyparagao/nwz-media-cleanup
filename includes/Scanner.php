@@ -455,6 +455,10 @@ final class Scanner {
 			'oxygen'             => array( 'Oxygen', array( 'oxygen/functions.php' ) ),
 			'brizy'              => array( 'Brizy', array( 'brizy/brizy.php' ) ),
 			'revslider'          => array( 'Slider Revolution', array( 'revslider/revslider.php' ) ),
+			'rank-math'          => array( 'Rank Math SEO', array( 'seo-by-rank-math/rank-math.php' ) ),
+			'redux'              => array( 'Redux Framework', array() ),
+			'wordpress-popular-posts' => array( 'WP Popular Posts', array( 'wordpress-popular-posts/wordpress-popular-posts.php' ) ),
+			'wpcf7_uploads'      => array( 'Contact Form 7', array( 'contact-form-7/wp-contact-form-7.php' ) ),
 		);
 	}
 
