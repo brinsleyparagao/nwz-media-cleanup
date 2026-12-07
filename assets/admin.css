@@ -1,0 +1,108 @@
+/*!
+ * NIBWOZ Media Cleanup — screen-specific styles on top of NIBWOZ UI 1.4.0.
+ * Only what the kit does not provide; every color comes from the kit tokens.
+ */
+
+/* Filters above the results table */
+.nwzmc .nwzmc-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.nwzmc .nwzmc-intro {
+	margin: 0 0 16px;
+	color: var(--nwz-text-2);
+}
+
+.nwzmc .nwzmc-note {
+	display: block;
+	color: var(--nwz-text-3);
+}
+
+/* Results and folders tables */
+.nwzmc .nwzmc-table-wrap {
+	overflow-x: auto;
+	margin: 0 0 16px;
+	border: 1px solid var(--nwz-stroke-2);
+	border-radius: var(--nwz-radius);
+}
+
+.nwzmc .nwzmc-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.nwzmc .nwzmc-table th,
+.nwzmc .nwzmc-table td {
+	padding: 10px 12px;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--nwz-stroke-2);
+}
+
+.nwzmc .nwzmc-table thead th,
+.nwzmc .nwzmc-table thead td {
+	background: var(--nwz-surface-2);
+	font-weight: 600;
+}
+
+.nwzmc .nwzmc-table tbody tr:last-child td { border-bottom: 0; }
+
+.nwzmc .nwzmc-table code {
+	padding: 0;
+	background: none;
+	font-size: 12px;
+	word-break: break-all;
+}
+
+.nwzmc .nwzmc-table .nwzmc-check { width: 28px; }
+.nwzmc .nwzmc-table .nwzmc-num { white-space: nowrap; }
+
+.nwzmc .nwzmc-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+}
+
+.nwzmc .nwzmc-confirm {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.nwzmc .nwzmc-stats-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Progress fill set by the server; the script updates the width while a scan runs */
+.nwzmc .nwzmc-fill-0 { width: 0%; }
+.nwzmc .nwzmc-fill-5 { width: 5%; }
+.nwzmc .nwzmc-fill-10 { width: 10%; }
+.nwzmc .nwzmc-fill-15 { width: 15%; }
+.nwzmc .nwzmc-fill-20 { width: 20%; }
+.nwzmc .nwzmc-fill-25 { width: 25%; }
+.nwzmc .nwzmc-fill-30 { width: 30%; }
+.nwzmc .nwzmc-fill-35 { width: 35%; }
+.nwzmc .nwzmc-fill-40 { width: 40%; }
+.nwzmc .nwzmc-fill-45 { width: 45%; }
+.nwzmc .nwzmc-fill-50 { width: 50%; }
+.nwzmc .nwzmc-fill-55 { width: 55%; }
+.nwzmc .nwzmc-fill-60 { width: 60%; }
+.nwzmc .nwzmc-fill-65 { width: 65%; }
+.nwzmc .nwzmc-fill-70 { width: 70%; }
+.nwzmc .nwzmc-fill-75 { width: 75%; }
+.nwzmc .nwzmc-fill-80 { width: 80%; }
+.nwzmc .nwzmc-fill-85 { width: 85%; }
+.nwzmc .nwzmc-fill-90 { width: 90%; }
+.nwzmc .nwzmc-fill-95 { width: 95%; }
+.nwzmc .nwzmc-fill-100 { width: 100%; }
+
+@media (max-width: 782px) {
+	.nwzmc .nwzmc-stats-2 { grid-template-columns: 1fr; }
+	.nwzmc .nwzmc-table th,
+	.nwzmc .nwzmc-table td { padding: 10px 8px; }
+}

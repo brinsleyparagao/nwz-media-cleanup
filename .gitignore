@@ -1,0 +1,12 @@
+# NIBWOZ Media Cleanup: only the files the plugin needs are published.
+# Everything else in the local folder (docs, internal notes, tests, builds, zips) stays private.
+/*
+!/.gitignore
+!/nibwoz-media-cleanup.php
+!/uninstall.php
+!/readme.txt
+!/README.md
+!/LICENSE
+!/includes/
+!/assets/
+!/languages/
