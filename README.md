@@ -1,38 +1,74 @@
 # NIBWOZ Media Cleanup
 
-Finds orphan files in the WordPress uploads folder, such as copies left by removed image converters, and removes them safely through a quarantine.
+Finds orphan files in the uploads folder, such as copies left by removed image converters, and removes them safely through a quarantine.
 
-![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue) ![WordPress 7.0+](https://img.shields.io/badge/WordPress-7.0%2B-21759b) ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4)
+![Latest release](https://img.shields.io/github/v/release/brinsleyparagao/nwz-media-cleanup?label=release) ![WordPress 7.0+](https://img.shields.io/badge/WordPress-7.0%2B-21759b) ![Tested up to 7.2](https://img.shields.io/badge/tested%20up%20to-7.2-21759b) ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4) ![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
 
 ## The problem
 
-Image converters write extra files next to your originals: `photo.webp`, `photo.jpg.webp`, `photo-300x200.avif`. When the converter is removed, those files stay behind. The Media Library only knows the originals, so the leftovers keep using disk space and nobody can tell what is what.
+Image converters and optimizers write extra files next to the originals: `photo.webp`, `photo.jpg.webp`, `photo-300x200.avif`. When the converter is removed, those files stay behind. The Media Library only knows the originals, so the leftovers keep using disk space and nobody can tell which files are still needed.
 
 ## How it works
 
-1. **Scan** (changes nothing): reads every Media Library item (original, sizes, `-scaled` original, formats in the metadata, image editor backups) and every address that points to the uploads folder in posts, Elementor data, custom fields, term and user data, widgets and options. Then it walks the uploads root and the year/month folders.
-2. **Review**: orphan files are grouped as *converted copies*, *old sizes* or *unrelated files*, each tied to the registered image that explains it. Export as CSV if you want.
-3. **Quarantine**: files move to a protected folder with a random name inside uploads. Each file is checked again (size and modification time) right before it moves.
-4. **Restore or delete**: check the site, then restore a batch or delete it for good.
+1. **Scan** (changes nothing): reads every Media Library item (original, sizes, `-scaled` original, formats in the metadata, image editor backups) and every address that points to the uploads folder in posts, Elementor data, custom fields, term and user data, widgets and options. Then it checks the files in the uploads root and in the year/month folders, in short resumable steps.
+2. **Review**: orphan files are grouped as *converted copies*, *old sizes* or *unrelated files*, each tied to the registered image that explains it. The list can be exported as CSV.
+3. **Quarantine**: selected files move to a protected folder with a random name inside uploads. Each file is checked again (size and modification time) right before it moves.
+4. **Restore or delete**: after checking the site, restore a batch to its original place or delete it for good.
 
-Built for maintenance work on client sites: everything runs from the dashboard, in short resumable steps, with no SSH or WP-CLI. In a local test (empty test files on a local disk), 40,000 files and 6,000 Media Library items were scanned in about 5 seconds; real hosting will be slower.
+The screens are under **Tools > NWZ Media Cleanup**.
 
-## Safety
+## Security and privacy
 
-- Moves are blocked while an image converter is active, while media is offloaded to external storage, on multisite, when WordPress cannot write files directly, and when anything was uploaded or saved after the scan.
-- Folders other than the year/month folders (for example `elementor/` or plugin backups) are listed with size and owner plugin, never touched.
-- No external requests, no telemetry, nothing sent anywhere.
+- Moves are blocked on multisite, when the uploads folder is not writable, when WordPress cannot write files directly, while media is offloaded to external storage and when anything was uploaded or saved after the scan.
+- Converted copies cannot be moved while an image converter is active (EWWW Image Optimizer, WebP Express, ShortPixel, Imagify, Converter for Media, Smush, WP-Optimize, LiteSpeed Cache, TinyPNG, Robin and Optimole are detected).
+- Folders other than the year/month folders (for example `elementor/` or plugin backups) are listed with their size and owner plugin, never changed.
+- The quarantine folder answers 403 to visitors on servers that read `.htaccess`, and has an empty `index.php`. Permanent deletion asks for an explicit confirmation.
+- Data: three tables (`{prefix}nwzmc_refs`, `{prefix}nwzmc_files`, `{prefix}nwzmc_quarantine`) and `nwzmc_*` options in the site database.
+- External requests: none. No telemetry, nothing is sent to NIBWOZ.
+- Deactivating keeps everything. Uninstalling deletes the plugin data only when **Delete all data on uninstall** is on (**Tools > NWZ Media Cleanup > About**). Quarantined files are never deleted by uninstalling, and their record is kept while files are held.
+- Source strings in English, with a bundled Brazilian Portuguese (pt_BR) translation and the POT file in `languages/`.
+- To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Requirements
 
-WordPress 7.0 or newer, PHP 8.3 or newer, single site.
+| Requirement | Version |
+|---|---|
+| WordPress | 7.0 or later (tested up to 7.2) |
+| PHP | 8.3 or later |
+| Site type | Single site, multisite not supported |
+| Latest release | 1.0.5 |
 
 ## Installation
 
-Download `nibwoz-media-cleanup.zip` from the releases and upload it in **Plugins > Add New > Upload Plugin**. The screens are under **Tools > NWZ Media Cleanup**.
+1. Download `nibwoz-media-cleanup.zip` from the [latest release](../../releases/latest).
+2. In WordPress, go to **Plugins > Add New Plugin > Upload Plugin**, choose the ZIP file and click **Install Now**, then **Activate**.
+3. Open **Tools > NWZ Media Cleanup**, check the **Diagnostics** screen and start a scan on the **Scan** screen.
+
+Main features:
+- **Resumable scan**: Media Library, content and files, without SSH or WP-CLI (**Tools > NWZ Media Cleanup > Scan**).
+- **Classified results**: converted copies, old sizes and unrelated files, with CSV export (**Tools > NWZ Media Cleanup > Results**).
+- **Quarantine**: move, restore or delete by batch (**Tools > NWZ Media Cleanup > Quarantine**).
+- **Safety checks**: active converters, media offload, file access and other folders in uploads (**Tools > NWZ Media Cleanup > Diagnostics**).
 
 ## License
 
-GPL-2.0-or-later. Fonts (Manrope, Changa) under SIL Open Font License 1.1, with their licenses in `assets/nibwoz-ui/fonts/`.
+NIBWOZ Media Cleanup is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version (GPL-2.0-or-later). It is distributed in the hope that it will be useful, but without any warranty.
 
-Developed by [NIBWOZ](https://nibwoz.com/).
+The bundled Manrope and Changa fonts are under the SIL Open Font License 1.1, compatible with the GPL; their license texts are in `assets/nibwoz-ui/fonts/`.
+
+Copyright © 2026 Brinsley Aragão / NIBWOZ.
+
+## Company
+
+**NIBWOZ**: hosting, WordPress, domains, development and technical support.
+
+- Website: [nibwoz.com](https://nibwoz.com/) · [About the company](https://nibwoz.com/sobre/)
+- E-mail: [falecom@nibwoz.com](mailto:falecom@nibwoz.com)
+- Support: [Knowledge base](https://central.nibwoz.com/knowledgebase) · [Open a ticket](https://central.nibwoz.com/submitticket.php?step=2&deptid=1)
+- [Privacy policy](https://nibwoz.com/politica-de-privacidade/)
+
+## Author
+
+**Brinsley Aragão**, developer at NIBWOZ.
+
+- GitHub: [@brinsleyparagao](https://github.com/brinsleyparagao)

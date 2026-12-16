@@ -13,3 +13,11 @@
 !/includes/
 !/assets/
 !/languages/
+
+# Never published, even inside the folders above.
+*.log
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -2,6 +2,14 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.0.5] - 2026-12-16
+### Changed
+- README and security policy follow the NIBWOZ standard.
+- Plugin header declares the license as GPL-2.0-or-later.
+
+### Fixed
+- LICENSE contained unfilled template fields; it now has the unmodified GNU GPL version 2 text.
+
 ## [1.0.4] - 2026-12-16
 ### Fixed
 - The page title block started lower than the side menu: the empty message area took space above it. The message area now sits right below the title and takes no space while empty.
@@ -31,6 +39,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.0.5]: ../../releases/tag/v1.0.5
 [1.0.4]: ../../releases/tag/v1.0.4
 [1.0.3]: ../../releases/tag/v1.0.3
 [1.0.2]: ../../releases/tag/v1.0.2
