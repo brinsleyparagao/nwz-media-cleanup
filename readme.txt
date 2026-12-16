@@ -4,7 +4,7 @@ Tags: media cleanup, orphan files, unused images, webp, uploads
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,8 +86,13 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 
 == Changelog ==
 
+= 1.0.3 =
+* The plugin row on the Plugins screen links to the plugin screens with "Settings", like the other NIBWOZ plugins.
+* Messages about scans, moves, restores and deletions appear right below the page title, and the page scrolls to an error message.
+* The "All" view of Results shows the active image converter warning when converted copies are listed.
+
 = 1.0.2 =
-* Tested with WordPress 7.2.
+* Tested up to WordPress 7.2.
 
 = 1.0.1 =
 * Recognizes more plugin folders in uploads: Rank Math, Redux Framework (used by themes), WP Popular Posts and Contact Form 7.
@@ -97,8 +102,11 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 
 == Upgrade Notice ==
 
+= 1.0.3 =
+Interface adjustments: "Settings" link, messages near the page title and the converter warning in the "All" view. Scan results and quarantined files are kept.
+
 = 1.0.2 =
-Tested with WordPress 7.2. No code changes.
+Tested up to WordPress 7.2. No code changes.
 
 = 1.0.1 =
 Recognizes more plugin folders in uploads. No change to scanning or file handling.

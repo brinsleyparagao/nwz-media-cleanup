@@ -36,6 +36,9 @@
 		if (live) {
 			live.textContent = message;
 			live.classList.toggle('is-error', tone === 'error');
+			if (tone === 'error') {
+				live.scrollIntoView({ block: 'nearest' });
+			}
 		}
 	}
 

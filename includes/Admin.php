@@ -31,10 +31,7 @@ final class Admin {
 		add_filter( 'removable_query_args', static fn( array $args ): array => array_merge( $args, array( 'nwzmc_notice', 'nwzmc_count', 'nwzmc_bytes' ) ) );
 		add_filter(
 			'plugin_action_links_' . plugin_basename( FILE ),
-			static function ( array $links ): array {
-				array_unshift( $links, '<a href="' . esc_url( self::url( 'home' ) ) . '">' . esc_html__( 'Open', 'nibwoz-media-cleanup' ) . '</a>' );
-				return $links;
-			}
+			static fn( array $links ): array => array( 'settings' => '<a href="' . esc_url( self::url( 'home' ) ) . '">' . esc_html__( 'Settings', 'nibwoz-media-cleanup' ) . '</a>' ) + $links
 		);
 	}
 
@@ -188,6 +185,7 @@ final class Admin {
 			)
 		);
 		self::notice();
+		echo '<div class="nwz-live-region" data-nwzmc-live role="status" aria-live="polite"></div>';
 		match ( $view ) {
 			'scan'        => self::screen_scan(),
 			'results'     => self::screen_results(),
@@ -196,7 +194,6 @@ final class Admin {
 			'about'       => self::screen_about(),
 			default       => self::screen_home(),
 		};
-		echo '<div class="nwz-live-region" data-nwzmc-live role="status" aria-live="polite"></div>';
 		Ui::shell_close();
 	}
 
@@ -226,8 +223,8 @@ final class Admin {
 		}
 	}
 
-	private static function blockers_notice( string $class = '' ): void {
-		$blockers = '' === $class ? Diagnostics::blockers() : Quarantine::move_blockers( $class );
+	private static function blockers_notice(): void {
+		$blockers = Diagnostics::blockers();
 		if ( $blockers ) {
 			Ui::notice( 'warning', $blockers );
 		}
@@ -342,7 +339,10 @@ final class Admin {
 			echo '<div class="nwz-actions"><a class="button button-primary" href="' . esc_url( self::url( 'scan' ) ) . '">' . self::icon( 'search' ) . esc_html__( 'Go to Scan', 'nibwoz-media-cleanup' ) . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 			return;
 		}
-		self::blockers_notice( $class );
+		$blockers = Quarantine::move_blockers( $class ); // '' covers every type, the converted copies included.
+		if ( $blockers ) {
+			Ui::notice( 'warning', $blockers );
+		}
 		echo '<nav class="nwzmc-filters" aria-label="' . esc_attr__( 'Filter by type', 'nibwoz-media-cleanup' ) . '">';
 		$filters = array(
 			''          => __( 'All', 'nibwoz-media-cleanup' ),

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ Media Cleanup 1.0.2\n"
+"Project-Id-Version: NIBWOZ Media Cleanup 1.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/brinsleyparagao/nwz-media-cleanup/issues\n"
 "Last-Translator: Brinsley Aragão <brinsleyparagao@gmail.com>\n"
 "Language-Team: Português do Brasil\n"
@@ -38,741 +38,741 @@ msgstr "Brinsley Aragão / NIBWOZ"
 msgid "https://nibwoz.com/sobre/"
 msgstr "https://nibwoz.com/sobre/"
 
-#: includes/Admin.php:35
-msgid "Open"
-msgstr "Abrir"
+#: includes/Admin.php:34
+msgid "Settings"
+msgstr "Configurações"
 
-#: includes/Admin.php:69
-#: includes/Admin.php:216
-#: includes/Admin.php:304
+#: includes/Admin.php:66
+#: includes/Admin.php:213
+#: includes/Admin.php:301
 msgid "Scan finished."
 msgstr "Varredura concluída."
 
-#: includes/Admin.php:70
+#: includes/Admin.php:67
 msgid "Scan stopped."
 msgstr "Varredura interrompida."
 
 #. translators: 1: files checked, 2: orphan files found.
-#: includes/Admin.php:72
-#: includes/Admin.php:306
+#: includes/Admin.php:69
+#: includes/Admin.php:303
 #, php-format
 msgid "%1$s files checked, %2$s orphan files found."
 msgstr "%1$s arquivos verificados, %2$s arquivos órfãos encontrados."
 
 #. translators: %s: number of database rows read.
-#: includes/Admin.php:74
+#: includes/Admin.php:71
 #, php-format
 msgid "%s database rows read."
 msgstr "%s linhas do banco de dados lidas."
 
 #. translators: 1: files moved, 2: total size, such as 12 MB.
-#: includes/Admin.php:76
+#: includes/Admin.php:73
 #, php-format
 msgid "%1$s files moved (%2$s)."
 msgstr "%1$s arquivos movidos (%2$s)."
 
 #. translators: %s: number of files.
-#: includes/Admin.php:78
+#: includes/Admin.php:75
 #, php-format
 msgid "%s files processed."
 msgstr "%s arquivos processados."
 
-#: includes/Admin.php:79
+#: includes/Admin.php:76
 msgid "Another step is running. Retrying…"
 msgstr "Outra etapa está em andamento. Tentando de novo…"
 
-#: includes/Admin.php:80
+#: includes/Admin.php:77
 msgid "The request failed. Check your connection and try again; nothing was lost."
 msgstr "A requisição falhou. Verifique sua conexão e tente de novo; nada foi perdido."
 
-#: includes/Admin.php:81
+#: includes/Admin.php:78
 msgid "Select at least one file."
 msgstr "Selecione pelo menos um arquivo."
 
-#: includes/Admin.php:82
+#: includes/Admin.php:79
 msgid "Confirm that you checked the site before deleting."
 msgstr "Confirme que você conferiu o site antes de excluir."
 
-#: includes/Admin.php:95
+#: includes/Admin.php:92
 msgid "Reading the Media Library"
 msgstr "Lendo a Biblioteca de Mídia"
 
-#: includes/Admin.php:96
+#: includes/Admin.php:93
 msgid "Reading posts and pages"
 msgstr "Lendo posts e páginas"
 
-#: includes/Admin.php:97
+#: includes/Admin.php:94
 msgid "Reading post data (Elementor, custom fields)"
 msgstr "Lendo dados dos posts (Elementor, campos personalizados)"
 
-#: includes/Admin.php:98
+#: includes/Admin.php:95
 msgid "Reading term data"
 msgstr "Lendo dados de termos"
 
-#: includes/Admin.php:99
+#: includes/Admin.php:96
 msgid "Reading user data"
 msgstr "Lendo dados de usuários"
 
-#: includes/Admin.php:100
+#: includes/Admin.php:97
 msgid "Reading site options and widgets"
 msgstr "Lendo opções do site e widgets"
 
-#: includes/Admin.php:101
+#: includes/Admin.php:98
 msgid "Checking files in the uploads folder"
 msgstr "Verificando arquivos da pasta de uploads"
 
-#: includes/Admin.php:102
+#: includes/Admin.php:99
 msgid "Measuring other folders"
 msgstr "Medindo outras pastas"
 
-#: includes/Admin.php:113
+#: includes/Admin.php:110
 msgid "Converted copy"
 msgstr "Cópia convertida"
 
-#: includes/Admin.php:114
+#: includes/Admin.php:111
 msgid "Old size"
 msgstr "Tamanho antigo"
 
-#: includes/Admin.php:115
+#: includes/Admin.php:112
 msgid "Unrelated file"
 msgstr "Arquivo sem relação"
 
-#: includes/Admin.php:167
-#: includes/Admin.php:241
+#: includes/Admin.php:164
+#: includes/Admin.php:238
 msgid "Home"
 msgstr "Início"
 
-#: includes/Admin.php:168
-#: includes/Admin.php:290
+#: includes/Admin.php:165
+#: includes/Admin.php:287
 msgid "Scan"
 msgstr "Varredura"
 
-#: includes/Admin.php:169
-#: includes/Admin.php:336
+#: includes/Admin.php:166
+#: includes/Admin.php:333
 msgid "Results"
 msgstr "Resultados"
 
-#: includes/Admin.php:170
-#: includes/Admin.php:444
+#: includes/Admin.php:167
+#: includes/Admin.php:442
 msgid "Quarantine"
 msgstr "Quarentena"
 
-#: includes/Admin.php:171
-#: includes/Admin.php:497
+#: includes/Admin.php:168
+#: includes/Admin.php:495
 msgid "Diagnostics"
 msgstr "Diagnóstico"
 
-#: includes/Admin.php:172
-#: includes/Admin.php:545
+#: includes/Admin.php:169
+#: includes/Admin.php:543
 msgid "About"
 msgstr "Sobre"
 
 #. translators: %s: plugin version number.
-#: includes/Admin.php:183
+#: includes/Admin.php:180
 #, php-format
 msgid "Version %s"
 msgstr "Versão %s"
 
-#: includes/Admin.php:185
+#: includes/Admin.php:182
 msgid "Media Cleanup sections"
 msgstr "Seções do Media Cleanup"
 
-#: includes/Admin.php:215
+#: includes/Admin.php:212
 msgid "Preference saved."
 msgstr "Preferência salva."
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:218
+#: includes/Admin.php:215
 #, php-format
 msgid "%1$s files moved to quarantine (%2$s). Check the site, then restore or delete them."
 msgstr "%1$s arquivos movidos para a quarentena (%2$s). Confira o site e depois restaure ou exclua."
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:220
+#: includes/Admin.php:217
 #, php-format
 msgid "%1$s files restored to their original place (%2$s)."
 msgstr "%1$s arquivos restaurados ao lugar original (%2$s)."
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:222
+#: includes/Admin.php:219
 #, php-format
 msgid "%1$s files deleted for good (%2$s freed)."
 msgstr "%1$s arquivos excluídos definitivamente (%2$s liberados)."
 
-#: includes/Admin.php:242
+#: includes/Admin.php:239
 msgid "Overview"
 msgstr "Visão geral"
 
-#: includes/Admin.php:243
+#: includes/Admin.php:240
 msgid "Orphan files in the uploads folder: copies left by image converters, old sizes and files the Media Library does not know."
 msgstr "Arquivos órfãos na pasta de uploads: cópias deixadas por conversores de imagem, tamanhos antigos e arquivos que a Biblioteca de Mídia não conhece."
 
-#: includes/Admin.php:247
+#: includes/Admin.php:244
 msgid "A scan was started and did not finish. Open the Scan screen to continue it."
 msgstr "Uma varredura foi iniciada e não terminou. Abra a tela Varredura para continuar."
 
-#: includes/Admin.php:247
+#: includes/Admin.php:244
 msgid "No scan has been run yet. Start one on the Scan screen; nothing is changed by a scan."
 msgstr "Nenhuma varredura foi feita ainda. Inicie uma na tela Varredura; a varredura não altera nada."
 
-#: includes/Admin.php:249
+#: includes/Admin.php:246
 msgid "Files were uploaded or content was saved after the last scan. Run a new scan before moving files."
 msgstr "Arquivos foram enviados ou conteúdos foram salvos depois da última varredura. Faça uma nova varredura antes de mover arquivos."
 
 #. translators: %s: number of files.
-#: includes/Admin.php:253
-#: includes/Admin.php:451
+#: includes/Admin.php:250
+#: includes/Admin.php:449
 #, php-format
 msgid "%s file"
 msgid_plural "%s files"
 msgstr[0] "%s arquivo"
 msgstr[1] "%s arquivos"
 
-#: includes/Admin.php:254
-#: includes/Admin.php:337
-#: includes/Admin.php:381
+#: includes/Admin.php:251
+#: includes/Admin.php:334
+#: includes/Admin.php:379
 msgid "Orphan files"
 msgstr "Arquivos órfãos"
 
-#: includes/Admin.php:255
-#: includes/Admin.php:349
+#: includes/Admin.php:252
+#: includes/Admin.php:347
 msgid "Converted copies"
 msgstr "Cópias convertidas"
 
-#: includes/Admin.php:256
-#: includes/Admin.php:350
+#: includes/Admin.php:253
+#: includes/Admin.php:348
 msgid "Old sizes"
 msgstr "Tamanhos antigos"
 
 #. translators: %s: number of files.
-#: includes/Admin.php:257
-#: includes/Admin.php:451
+#: includes/Admin.php:254
+#: includes/Admin.php:449
 msgid "In quarantine"
 msgstr "Em quarentena"
 
-#: includes/Admin.php:259
+#: includes/Admin.php:256
 msgid "Last scan"
 msgstr "Última varredura"
 
-#: includes/Admin.php:263
+#: includes/Admin.php:260
 msgid "Finished"
 msgstr "Concluída em"
 
-#: includes/Admin.php:264
+#: includes/Admin.php:261
 msgid "Media Library items"
 msgstr "Itens da Biblioteca de Mídia"
 
-#: includes/Admin.php:265
+#: includes/Admin.php:262
 msgid "Files checked"
 msgstr "Arquivos verificados"
 
-#: includes/Admin.php:266
+#: includes/Admin.php:263
 msgid "Kept: registered in the library"
 msgstr "Mantidos: registrados na biblioteca"
 
-#: includes/Admin.php:267
+#: includes/Admin.php:264
 msgid "Kept: used in content but not registered"
 msgstr "Mantidos: usados no conteúdo, mas não registrados"
 
-#: includes/Admin.php:268
-#: includes/Admin.php:351
+#: includes/Admin.php:265
+#: includes/Admin.php:349
 msgid "Unrelated files"
 msgstr "Arquivos sem relação"
 
-#: includes/Admin.php:271
-#: includes/Admin.php:342
+#: includes/Admin.php:268
+#: includes/Admin.php:339
 msgid "Go to Scan"
 msgstr "Ir para Varredura"
 
-#: includes/Admin.php:271
+#: includes/Admin.php:268
 msgid "See results"
 msgstr "Ver resultados"
 
-#: includes/Admin.php:272
+#: includes/Admin.php:269
 msgid "How it works"
 msgstr "Como funciona"
 
-#: includes/Admin.php:274
+#: includes/Admin.php:271
 msgid "Back up the site (files and database) before any cleanup."
 msgstr "Faça backup do site (arquivos e banco de dados) antes de qualquer limpeza."
 
-#: includes/Admin.php:275
+#: includes/Admin.php:272
 msgid "Scan: reads the Media Library, the content (Elementor included) and the files. Nothing is changed."
 msgstr "Varredura: lê a Biblioteca de Mídia, o conteúdo (inclusive Elementor) e os arquivos. Nada é alterado."
 
-#: includes/Admin.php:276
+#: includes/Admin.php:273
 msgid "Review the results and move files to quarantine. They leave the public folders but stay on the server."
 msgstr "Revise os resultados e mova arquivos para a quarentena. Eles saem das pastas públicas, mas continuam no servidor."
 
-#: includes/Admin.php:277
+#: includes/Admin.php:274
 msgid "Check the site. Restore a batch if anything is missing, or delete it for good to free the space."
 msgstr "Confira o site. Restaure um lote se faltar algo, ou exclua definitivamente para liberar o espaço."
 
-#: includes/Admin.php:291
+#: includes/Admin.php:288
 msgid "Find orphan files"
 msgstr "Encontrar arquivos órfãos"
 
-#: includes/Admin.php:292
+#: includes/Admin.php:289
 msgid "Runs in short steps while this screen is open. If the page closes, continue later from where it stopped."
 msgstr "Roda em etapas curtas enquanto esta tela está aberta. Se a página fechar, continue depois de onde parou."
 
-#: includes/Admin.php:295
+#: includes/Admin.php:292
 msgid "Progress"
 msgstr "Progresso"
 
-#: includes/Admin.php:304
+#: includes/Admin.php:301
 msgid "Paused. Continue to finish the scan."
 msgstr "Pausada. Continue para concluir a varredura."
 
-#: includes/Admin.php:304
+#: includes/Admin.php:301
 msgid "Ready."
 msgstr "Pronto."
 
-#: includes/Admin.php:309
+#: includes/Admin.php:306
 msgid "Scan progress"
 msgstr "Progresso da varredura"
 
-#: includes/Admin.php:311
+#: includes/Admin.php:308
 msgid "Continue scan"
 msgstr "Continuar varredura"
 
-#: includes/Admin.php:311
+#: includes/Admin.php:308
 msgid "Scan again"
 msgstr "Varrer de novo"
 
-#: includes/Admin.php:311
+#: includes/Admin.php:308
 msgid "Start scan"
 msgstr "Iniciar varredura"
 
-#: includes/Admin.php:312
+#: includes/Admin.php:309
 msgid "Stop"
 msgstr "Parar"
 
-#: includes/Admin.php:313
+#: includes/Admin.php:310
 msgid "Stopping discards the partial result: an incomplete scan cannot tell orphan files apart. Quarantined files are never affected by a scan."
 msgstr "Parar descarta o resultado parcial: uma varredura incompleta não consegue separar os arquivos órfãos. Arquivos em quarentena nunca são afetados por uma varredura."
 
-#: includes/Admin.php:314
+#: includes/Admin.php:311
 msgid "What is kept"
 msgstr "O que é mantido"
 
-#: includes/Admin.php:316
+#: includes/Admin.php:313
 msgid "Every file of every Media Library item: original, sizes, the original before scaling, extra formats saved in the metadata and backups from the image editor."
 msgstr "Todos os arquivos de cada item da Biblioteca de Mídia: original, tamanhos, original antes do redimensionamento, formatos extras salvos nos metadados e backups do editor de imagens."
 
-#: includes/Admin.php:317
+#: includes/Admin.php:314
 msgid "Every file whose address appears in posts, Elementor data, custom fields, term and user data, widgets and options."
 msgstr "Todo arquivo cujo endereço aparece em posts, dados do Elementor, campos personalizados, dados de termos e usuários, widgets e opções."
 
-#: includes/Admin.php:318
+#: includes/Admin.php:315
 msgid "Only the uploads root and the year/month folders are checked. Other folders (elementor, plugin backups) are listed with their size and never touched."
 msgstr "Só a raiz de uploads e as pastas de ano/mês são verificadas. Outras pastas (elementor, backups de plugins) são listadas com o tamanho e nunca são alteradas."
 
-#: includes/Admin.php:338
+#: includes/Admin.php:335
 msgid "Files in the uploads folder that no Media Library item and no content refers to. Largest first."
 msgstr "Arquivos da pasta de uploads aos quais nenhum item da Biblioteca de Mídia e nenhum conteúdo se referem. Maiores primeiro."
 
-#: includes/Admin.php:341
+#: includes/Admin.php:338
 msgid "There are no results yet. Run a scan first."
 msgstr "Ainda não há resultados. Faça uma varredura primeiro."
 
-#: includes/Admin.php:346
+#: includes/Admin.php:344
 msgid "Filter by type"
 msgstr "Filtrar por tipo"
 
-#: includes/Admin.php:348
+#: includes/Admin.php:346
 msgid "All"
 msgstr "Todos"
 
-#: includes/Admin.php:359
+#: includes/Admin.php:357
 msgid "Converted copies and old sizes are tied to an image that is still registered. Unrelated files need a closer look: they can be documents uploaded by FTP."
 msgstr "Cópias convertidas e tamanhos antigos estão ligados a uma imagem que continua registrada. Arquivos sem relação pedem mais atenção: podem ser documentos enviados por FTP."
 
-#: includes/Admin.php:360
+#: includes/Admin.php:358
 msgid "Other formats of a registered image (photo.webp, photo.jpg.webp, photo-300x200.avif), left by a converter that is no longer installed."
 msgstr "Outros formatos de uma imagem registrada (foto.webp, foto.jpg.webp, foto-300x200.avif), deixados por um conversor que não está mais instalado."
 
-#: includes/Admin.php:361
+#: includes/Admin.php:359
 msgid "Resized copies in the original format that are no longer listed in the image metadata, usually from a previous theme."
 msgstr "Cópias redimensionadas no formato original que não constam mais nos metadados da imagem, geralmente de um tema anterior."
 
-#: includes/Admin.php:362
+#: includes/Admin.php:360
 msgid "Files that nothing registered explains. Open a few before moving them: they can be documents or images inserted by other means."
 msgstr "Arquivos que nada registrado explica. Abra alguns antes de mover: podem ser documentos ou imagens inseridos por outros meios."
 
-#: includes/Admin.php:371
+#: includes/Admin.php:369
 msgid "No orphan files of this type."
 msgstr "Nenhum arquivo órfão deste tipo."
 
-#: includes/Admin.php:374
-#: includes/Admin.php:423
+#: includes/Admin.php:372
+#: includes/Admin.php:421
 msgid "Files"
 msgstr "Arquivos"
 
-#: includes/Admin.php:375
+#: includes/Admin.php:373
 msgid "Move selected to quarantine"
 msgstr "Mover selecionados para a quarentena"
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:378
+#: includes/Admin.php:376
 #, php-format
 msgid "Move all %1$s files of this type (%2$s) to quarantine?"
 msgstr "Mover todos os %1$s arquivos deste tipo (%2$s) para a quarentena?"
 
-#: includes/Admin.php:379
+#: includes/Admin.php:377
 msgid "Move all of this type to quarantine"
 msgstr "Mover todos deste tipo para a quarentena"
 
-#: includes/Admin.php:382
+#: includes/Admin.php:380
 msgid "Select all on this page"
 msgstr "Selecionar todos desta página"
 
-#: includes/Admin.php:383
+#: includes/Admin.php:381
 msgid "File"
 msgstr "Arquivo"
 
-#: includes/Admin.php:383
+#: includes/Admin.php:381
 msgid "Type"
 msgstr "Tipo"
 
-#: includes/Admin.php:383
-#: includes/Admin.php:423
+#: includes/Admin.php:381
+#: includes/Admin.php:421
 msgid "Size"
 msgstr "Tamanho"
 
-#: includes/Admin.php:383
+#: includes/Admin.php:381
 msgid "Tied to"
 msgstr "Ligado a"
 
-#: includes/Admin.php:394
+#: includes/Admin.php:392
 msgid "Pages"
 msgstr "Páginas"
 
-#: includes/Admin.php:397
+#: includes/Admin.php:395
 msgid "Previous"
 msgstr "Anterior"
 
 #. translators: 1: current page, 2: total pages.
-#: includes/Admin.php:400
+#: includes/Admin.php:398
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Página %1$s de %2$s"
 
-#: includes/Admin.php:402
+#: includes/Admin.php:400
 msgid "Next"
 msgstr "Próxima"
 
-#: includes/Admin.php:406
+#: includes/Admin.php:404
 msgid "Export this list (CSV)"
 msgstr "Exportar esta lista (CSV)"
 
-#: includes/Admin.php:421
+#: includes/Admin.php:419
 msgid "Other folders in uploads (not scanned)"
 msgstr "Outras pastas em uploads (não verificadas)"
 
-#: includes/Admin.php:422
+#: includes/Admin.php:420
 msgid "Data of plugins and themes. This plugin never changes them. A folder whose plugin is no longer active may be leftover data that you can review and remove by hand."
 msgstr "Dados de plugins e temas. Este plugin nunca as altera. Uma pasta cujo plugin não está mais ativo pode ser sobra, que você pode revisar e remover manualmente."
 
-#: includes/Admin.php:423
+#: includes/Admin.php:421
 msgid "Folder"
 msgstr "Pasta"
 
-#: includes/Admin.php:423
+#: includes/Admin.php:421
 msgid "Belongs to"
 msgstr "Pertence a"
 
-#: includes/Admin.php:425
+#: includes/Admin.php:423
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: includes/Admin.php:429
+#: includes/Admin.php:427
 msgid "active"
 msgstr "ativo"
 
-#: includes/Admin.php:429
+#: includes/Admin.php:427
 msgid "not active"
 msgstr "inativo"
 
 #. translators: %s: folder size, such as 120 MB. Shown when measuring stopped early.
-#: includes/Admin.php:433
+#: includes/Admin.php:431
 #, php-format
 msgid "at least %s"
 msgstr "pelo menos %s"
 
-#: includes/Admin.php:445
+#: includes/Admin.php:443
 msgid "Moved files"
 msgstr "Arquivos movidos"
 
-#: includes/Admin.php:446
+#: includes/Admin.php:444
 msgid "Files wait here, out of public reach, until you restore them or delete them for good. The space is only freed when they are deleted."
 msgstr "Os arquivos ficam aqui, fora do acesso público, até você restaurá-los ou excluí-los definitivamente. O espaço só é liberado quando são excluídos."
 
-#: includes/Admin.php:452
+#: includes/Admin.php:450
 msgid "Batches"
 msgstr "Lotes"
 
-#: includes/Admin.php:455
+#: includes/Admin.php:453
 msgid "Nothing has been moved to quarantine yet."
 msgstr "Nada foi movido para a quarentena ainda."
 
 #. translators: %s: folder name inside uploads.
-#: includes/Admin.php:459
+#: includes/Admin.php:457
 #, php-format
 msgid "Folder: uploads/%s/ (protected against public access on Apache and LiteSpeed; on Nginx the random name keeps it hidden)."
 msgstr "Pasta: uploads/%s/ (protegida contra acesso público no Apache e no LiteSpeed; no Nginx, o nome aleatório a mantém escondida)."
 
 #. translators: %s: date and time.
-#: includes/Admin.php:464
+#: includes/Admin.php:462
 #, php-format
 msgid "Batch of %s"
 msgstr "Lote de %s"
 
-#: includes/Admin.php:465
+#: includes/Admin.php:463
 msgid "Waiting for review"
 msgstr "Aguardando revisão"
 
-#: includes/Admin.php:465
+#: includes/Admin.php:463
 msgid "Closed"
 msgstr "Encerrado"
 
-#: includes/Admin.php:469
+#: includes/Admin.php:467
 msgid "Files moved"
 msgstr "Arquivos movidos"
 
-#: includes/Admin.php:470
+#: includes/Admin.php:468
 msgid "Still in quarantine"
 msgstr "Ainda em quarentena"
 
-#: includes/Admin.php:471
+#: includes/Admin.php:469
 msgid "Problems"
 msgstr "Problemas"
 
-#: includes/Admin.php:476
+#: includes/Admin.php:474
 msgid "I checked the site and these files are not needed."
 msgstr "Conferi o site e estes arquivos não são necessários."
 
-#: includes/Admin.php:476
+#: includes/Admin.php:474
 msgid "Required only to delete. Deleting cannot be undone; restoring is always possible before that."
 msgstr "Obrigatório só para excluir. A exclusão não pode ser desfeita; antes disso, sempre é possível restaurar."
 
-#: includes/Admin.php:478
+#: includes/Admin.php:476
 msgid "Restore this batch"
 msgstr "Restaurar este lote"
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:480
+#: includes/Admin.php:478
 #, php-format
 msgid "Delete %1$s files (%2$s) for good? This cannot be undone."
 msgstr "Excluir definitivamente %1$s arquivos (%2$s)? Isso não pode ser desfeito."
 
-#: includes/Admin.php:481
+#: includes/Admin.php:479
 msgid "Delete for good"
 msgstr "Excluir definitivamente"
 
-#: includes/Admin.php:494
+#: includes/Admin.php:492
 msgid "Yes"
 msgstr "Sim"
 
-#: includes/Admin.php:495
+#: includes/Admin.php:493
 msgid "No"
 msgstr "Não"
 
-#: includes/Admin.php:498
+#: includes/Admin.php:496
 msgid "Environment and safety"
 msgstr "Ambiente e segurança"
 
-#: includes/Admin.php:499
+#: includes/Admin.php:497
 msgid "Checks that decide whether files can be moved safely on this site."
 msgstr "Verificações que decidem se os arquivos podem ser movidos com segurança neste site."
 
-#: includes/Admin.php:502
+#: includes/Admin.php:500
 msgid "Safety checks"
 msgstr "Verificações de segurança"
 
-#: includes/Admin.php:505
+#: includes/Admin.php:503
 msgid "Single site"
 msgstr "Site único"
 
-#: includes/Admin.php:505
+#: includes/Admin.php:503
 msgid "Multisite: not supported"
 msgstr "Multisite: não suportado"
 
-#: includes/Admin.php:506
+#: includes/Admin.php:504
 msgid "Uploads folder writable"
 msgstr "Pasta de uploads gravável"
 
-#: includes/Admin.php:507
+#: includes/Admin.php:505
 msgid "Direct file access"
 msgstr "Acesso direto aos arquivos"
 
-#: includes/Admin.php:507
+#: includes/Admin.php:505
 msgid "No (FTP credentials required)"
 msgstr "Não (exige credenciais de FTP)"
 
-#: includes/Admin.php:508
+#: includes/Admin.php:506
 msgid "Media offload"
 msgstr "Mídia em armazenamento externo"
 
+#: includes/Admin.php:506
+#: includes/Admin.php:507
 #: includes/Admin.php:508
-#: includes/Admin.php:509
-#: includes/Admin.php:510
 msgid "None"
 msgstr "Nenhum"
 
-#: includes/Admin.php:509
+#: includes/Admin.php:507
 msgid "Active image converters"
 msgstr "Conversores de imagem ativos"
 
-#: includes/Admin.php:510
+#: includes/Admin.php:508
 msgid "WebP/AVIF rewrite rules"
 msgstr "Regras de reescrita WebP/AVIF"
 
-#: includes/Admin.php:514
+#: includes/Admin.php:512
 msgid "Rewrite rules for WebP or AVIF were found. If the converter that wrote them is gone, remove the rules by hand after the cleanup; until then, keep converted copies in quarantine and check the site."
 msgstr "Foram encontradas regras de reescrita para WebP ou AVIF. Se o conversor que as escreveu não existe mais, remova as regras manualmente depois da limpeza; até lá, mantenha as cópias convertidas na quarentena e confira o site."
 
-#: includes/Admin.php:516
+#: includes/Admin.php:514
 msgid "Environment"
 msgstr "Ambiente"
 
-#: includes/Admin.php:521
+#: includes/Admin.php:519
 msgid "Uploads folder"
 msgstr "Pasta de uploads"
 
-#: includes/Admin.php:522
+#: includes/Admin.php:520
 msgid "Address path searched in content"
 msgstr "Caminho de endereço procurado no conteúdo"
 
-#: includes/Admin.php:523
+#: includes/Admin.php:521
 msgid "Time per step"
 msgstr "Tempo por etapa"
 
-#: includes/Admin.php:529
+#: includes/Admin.php:527
 msgid "Limits"
 msgstr "Limites"
 
-#: includes/Admin.php:531
+#: includes/Admin.php:529
 msgid "Images referenced only in theme or plugin files (PHP, CSS, JavaScript) are not seen. Keep moved files in quarantine while you check the pages that use custom designs."
 msgstr "Imagens referenciadas só em arquivos de tema ou plugin (PHP, CSS, JavaScript) não são vistas. Mantenha os arquivos movidos na quarentena enquanto confere as páginas com layout personalizado."
 
-#: includes/Admin.php:532
+#: includes/Admin.php:530
 msgid "Images loaded from other sites or apps (newsletters, other domains) are not seen. Unrelated files deserve the closest look."
 msgstr "Imagens carregadas por outros sites ou aplicativos (newsletters, outros domínios) não são vistas. Arquivos sem relação merecem mais atenção."
 
-#: includes/Admin.php:533
+#: includes/Admin.php:531
 msgid "Themes that create sizes on demand (old resize scripts) recreate them on the next visit if needed."
 msgstr "Temas que criam tamanhos sob demanda (scripts antigos de redimensionamento) os recriam na próxima visita, se necessário."
 
-#: includes/Admin.php:544
+#: includes/Admin.php:542
 msgid "Information"
 msgstr "Informações"
 
 #. translators: %s: plugin name.
-#: includes/Admin.php:547
+#: includes/Admin.php:545
 #, php-format
 msgid "Development, environment, support and storage of %s."
 msgstr "Desenvolvimento, ambiente, suporte e armazenamento do %s."
 
-#: includes/Admin.php:548
+#: includes/Admin.php:546
 msgid "Development"
 msgstr "Desenvolvimento"
 
-#: includes/Admin.php:549
+#: includes/Admin.php:547
 msgid "Developer"
 msgstr "Desenvolvedor"
 
-#: includes/Admin.php:550
+#: includes/Admin.php:548
 msgid "Company"
 msgstr "Empresa"
 
-#: includes/Admin.php:551
+#: includes/Admin.php:549
 msgid "Installed version"
 msgstr "Versão instalada"
 
-#: includes/Admin.php:552
+#: includes/Admin.php:550
 msgid "Interface kit"
 msgstr "Kit de interface"
 
-#: includes/Admin.php:553
+#: includes/Admin.php:551
 msgid "Support and documentation"
 msgstr "Suporte e documentação"
 
-#: includes/Admin.php:554
+#: includes/Admin.php:552
 msgid "For questions about the plugin or services, use the official company channels."
 msgstr "Para dúvidas sobre o plugin ou os serviços, use os canais oficiais da empresa."
 
-#: includes/Admin.php:555
+#: includes/Admin.php:553
 msgid "Knowledge base"
 msgstr "Base de conhecimento"
 
-#: includes/Admin.php:556
+#: includes/Admin.php:554
 msgid "Open a ticket"
 msgstr "Abrir chamado"
 
-#: includes/Admin.php:557
+#: includes/Admin.php:555
 msgid "About NIBWOZ"
 msgstr "Sobre a NIBWOZ"
 
-#: includes/Admin.php:558
+#: includes/Admin.php:556
 msgid "Hosting, WordPress, domains, development and technical support."
 msgstr "Hospedagem, WordPress, domínios, desenvolvimento e suporte técnico."
 
-#: includes/Admin.php:559
+#: includes/Admin.php:557
 msgid "NIBWOZ website"
 msgstr "Site da NIBWOZ"
 
-#: includes/Admin.php:560
+#: includes/Admin.php:558
 msgid "About the company"
 msgstr "Conheça a empresa"
 
-#: includes/Admin.php:561
+#: includes/Admin.php:559
 msgid "Storage and connections"
 msgstr "Armazenamento e conexões"
 
-#: includes/Admin.php:562
+#: includes/Admin.php:560
 msgid "NIBWOZ privacy policy"
 msgstr "Política de privacidade da NIBWOZ"
 
-#: includes/Admin.php:563
+#: includes/Admin.php:561
 msgid "Uninstall"
 msgstr "Desinstalação"
 
-#: includes/Admin.php:566
+#: includes/Admin.php:564
 msgid "Scan results are stored in the site database (tables <code>nwzmc_refs</code>, <code>nwzmc_files</code> and <code>nwzmc_quarantine</code>, options <code>nwzmc_*</code>)."
 msgstr "Os resultados da varredura ficam no banco de dados do site (tabelas <code>nwzmc_refs</code>, <code>nwzmc_files</code> e <code>nwzmc_quarantine</code>, opções <code>nwzmc_*</code>)."
 
-#: includes/Admin.php:567
+#: includes/Admin.php:565
 msgid "Quarantined files stay inside the uploads folder, in a protected folder with a random name."
 msgstr "Os arquivos em quarentena ficam dentro da pasta de uploads, numa pasta protegida com nome aleatório."
 
-#: includes/Admin.php:568
+#: includes/Admin.php:566
 msgid "No external connections. Nothing is sent to NIBWOZ."
 msgstr "Nenhuma conexão externa. Nada é enviado à NIBWOZ."
 
-#: includes/Admin.php:569
+#: includes/Admin.php:567
 msgid "Uninstalling keeps everything unless \"Delete all data on uninstall\" is on. Quarantined files are never deleted by uninstalling."
 msgstr "A desinstalação mantém tudo, a menos que \"Apagar todos os dados ao desinstalar\" esteja ligado. Arquivos em quarentena nunca são excluídos pela desinstalação."
 
-#: includes/Admin.php:586
+#: includes/Admin.php:584
 msgid "Delete all data on uninstall"
 msgstr "Apagar todos os dados ao desinstalar"
 
-#: includes/Admin.php:587
+#: includes/Admin.php:585
 msgid "Removes the plugin tables and options. Files still in quarantine are kept, with their records, so they can be restored later."
 msgstr "Remove as tabelas e opções do plugin. Arquivos ainda em quarentena são mantidos, com seus registros, para poderem ser restaurados depois."
 
-#: includes/Admin.php:590
+#: includes/Admin.php:588
 msgid "Off is the safe default."
 msgstr "Desligado é o padrão seguro."
 
-#: includes/Admin.php:591
+#: includes/Admin.php:589
 msgid "Save preference"
 msgstr "Salvar preferência"
 
-#: includes/Admin.php:596
-#: includes/Admin.php:611
-#: includes/Admin.php:702
+#: includes/Admin.php:594
+#: includes/Admin.php:609
+#: includes/Admin.php:700
 msgid "You do not have permission to do this."
 msgstr "Você não tem permissão para fazer isso."
 

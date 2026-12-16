@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
+
+## [1.0.3] - 2026-12-16
+### Changed
+- The plugin row on the Plugins screen links to the plugin screens with "Settings", like the other NIBWOZ plugins.
+- Messages about scans, moves, restores and deletions appear right below the page title, and the page scrolls to an error message.
+
+### Fixed
+- The "All" view of Results did not show the active image converter warning when converted copies were listed.
+
+## [1.0.2] - 2026-12-15
+### Changed
+- Tested up to WordPress 7.2.
+
+## [1.0.1] - 2026-12-07
+### Added
+- Recognized plugin folders in uploads: Rank Math, Redux Framework, WP Popular Posts and Contact Form 7.
+
+## [1.0.0] - 2026-12-07
+### Added
+- Resumable scan of the Media Library, the content (Elementor data included) and the files in the uploads root and year/month folders.
+- Orphan files classified as converted copies, old sizes or unrelated files, each tied to the registered image that explains it.
+- Quarantine in a protected folder, with restore and permanent deletion by batch.
+- Safety checks: active image converters, media offload, multisite, direct file access and out-of-date scans.
+- CSV export of the results.
+- English source strings with a bundled Brazilian Portuguese translation.
+
+[1.0.3]: ../../releases/tag/v1.0.3
+[1.0.2]: ../../releases/tag/v1.0.2
+[1.0.1]: ../../releases/tag/v1.0.1
+[1.0.0]: ../../releases/tag/v1.0.0
