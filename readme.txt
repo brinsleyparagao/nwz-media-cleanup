@@ -4,7 +4,7 @@ Tags: media cleanup, orphan files, unused images, webp, uploads
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 
 == Changelog ==
 
+= 1.0.4 =
+* The page title block lines up with the side menu again: the message area sits right below the title and takes no space while empty.
+
 = 1.0.3 =
 * The plugin row on the Plugins screen links to the plugin screens with "Settings", like the other NIBWOZ plugins.
 * Messages about scans, moves, restores and deletions appear right below the page title, and the page scrolls to an error message.
@@ -101,6 +104,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 * First release: resumable scan of the Media Library, content (Elementor included) and uploads files; classification of orphan files; quarantine with restore and permanent deletion; safety checks; CSV export; English and Brazilian Portuguese.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Layout fix for the page title block. Scan results and quarantined files are kept.
 
 = 1.0.3 =
 Interface adjustments: "Settings" link, messages near the page title and the converter warning in the "All" view. Scan results and quarantined files are kept.

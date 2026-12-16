@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.0.4] - 2026-12-16
+### Fixed
+- The page title block started lower than the side menu: the empty message area took space above it. The message area now sits right below the title and takes no space while empty.
+
 ## [1.0.3] - 2026-12-16
 ### Changed
 - The plugin row on the Plugins screen links to the plugin screens with "Settings", like the other NIBWOZ plugins.
@@ -27,6 +31,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.0.4]: ../../releases/tag/v1.0.4
 [1.0.3]: ../../releases/tag/v1.0.3
 [1.0.2]: ../../releases/tag/v1.0.2
 [1.0.1]: ../../releases/tag/v1.0.1

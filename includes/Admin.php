@@ -185,7 +185,6 @@ final class Admin {
 			)
 		);
 		self::notice();
-		echo '<div class="nwz-live-region" data-nwzmc-live role="status" aria-live="polite"></div>';
 		match ( $view ) {
 			'scan'        => self::screen_scan(),
 			'results'     => self::screen_results(),
@@ -223,6 +222,12 @@ final class Admin {
 		}
 	}
 
+	/** Page head followed by the status region, so messages sit under the title without shifting the layout. */
+	private static function page_head( string $eyebrow, string $title, string $lead ): void {
+		Ui::page_head( $eyebrow, $title, $lead );
+		echo '<div class="nwz-live-region" data-nwzmc-live role="status" aria-live="polite"></div>';
+	}
+
 	private static function blockers_notice(): void {
 		$blockers = Diagnostics::blockers();
 		if ( $blockers ) {
@@ -234,7 +239,7 @@ final class Admin {
 		$job    = Scanner::job();
 		$totals = self::totals();
 		$held   = Quarantine::held();
-		Ui::page_head(
+		self::page_head(
 			__( 'Home', 'nibwoz-media-cleanup' ),
 			__( 'Overview', 'nibwoz-media-cleanup' ),
 			__( 'Orphan files in the uploads folder: copies left by image converters, old sizes and files the Media Library does not know.', 'nibwoz-media-cleanup' )
@@ -283,7 +288,7 @@ final class Admin {
 	private static function screen_scan(): void {
 		$job     = Scanner::job();
 		$running = 'running' === $job['state'];
-		Ui::page_head(
+		self::page_head(
 			__( 'Scan', 'nibwoz-media-cleanup' ),
 			__( 'Find orphan files', 'nibwoz-media-cleanup' ),
 			__( 'Runs in short steps while this screen is open. If the page closes, continue later from where it stopped.', 'nibwoz-media-cleanup' )
@@ -329,7 +334,7 @@ final class Admin {
 		$class   = in_array( $class, Quarantine::CLASSES, true ) ? $class : '';
 		$page    = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pagination.
 		$current = $totals[ '' === $class ? 'all' : $class ];
-		Ui::page_head(
+		self::page_head(
 			__( 'Results', 'nibwoz-media-cleanup' ),
 			__( 'Orphan files', 'nibwoz-media-cleanup' ),
 			__( 'Files in the uploads folder that no Media Library item and no content refers to. Largest first.', 'nibwoz-media-cleanup' )
@@ -440,7 +445,7 @@ final class Admin {
 		$batches = Quarantine::batches();
 		$held    = Quarantine::held();
 		$folder  = Core::quarantine_folder();
-		Ui::page_head(
+		self::page_head(
 			__( 'Quarantine', 'nibwoz-media-cleanup' ),
 			__( 'Moved files', 'nibwoz-media-cleanup' ),
 			__( 'Files wait here, out of public reach, until you restore them or delete them for good. The space is only freed when they are deleted.', 'nibwoz-media-cleanup' )
@@ -493,7 +498,7 @@ final class Admin {
 		$rules      = Diagnostics::rewrite_rules();
 		$yes        = __( 'Yes', 'nibwoz-media-cleanup' );
 		$no         = __( 'No', 'nibwoz-media-cleanup' );
-		Ui::page_head(
+		self::page_head(
 			__( 'Diagnostics', 'nibwoz-media-cleanup' ),
 			__( 'Environment and safety', 'nibwoz-media-cleanup' ),
 			__( 'Checks that decide whether files can be moved safely on this site.', 'nibwoz-media-cleanup' )

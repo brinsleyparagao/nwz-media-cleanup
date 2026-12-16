@@ -106,3 +106,13 @@
 	.nwzmc .nwzmc-table th,
 	.nwzmc .nwzmc-table td { padding: 10px 8px; }
 }
+
+/* Status region under the page head: no space while empty, so the cards keep the kit spacing. */
+.nwz-ui .nwz-live-region[data-nwzmc-live]:empty {
+	min-height: 0;
+	margin: 0;
+}
+
+.nwz-ui .nwz-live-region[data-nwzmc-live]:not(:empty) {
+	margin: 0 0 16px;
+}
