@@ -4,7 +4,7 @@ Tags: media cleanup, orphan files, unused images, webp, uploads
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 
 == Changelog ==
 
+= 1.0.6 =
+* GitHub releases are published automatically from the version tag, with the installation package attached.
+
 = 1.0.5 =
 * License text in LICENSE is the unmodified GNU GPL version 2; the plugin header declares GPL-2.0-or-later.
 * Repository files: README and security policy follow the NIBWOZ standard.
@@ -108,6 +111,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 * First release: resumable scan of the Media Library, content (Elementor included) and uploads files; classification of orphan files; quarantine with restore and permanent deletion; safety checks; CSV export; English and Brazilian Portuguese.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Release process update. No functional changes; scan results and quarantined files are kept.
 
 = 1.0.5 =
 License and documentation update. No functional changes; scan results and quarantined files are kept.

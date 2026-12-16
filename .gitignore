@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/.github/
 !/nibwoz-media-cleanup.php
 !/uninstall.php
 !/readme.txt

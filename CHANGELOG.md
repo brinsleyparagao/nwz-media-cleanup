@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.0.6] - 2026-12-16
+### Added
+- GitHub releases are published automatically from the version tag, with the installation package attached.
+
 ## [1.0.5] - 2026-12-16
 ### Changed
 - README and security policy follow the NIBWOZ standard.
@@ -39,6 +43,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.0.6]: ../../releases/tag/v1.0.6
 [1.0.5]: ../../releases/tag/v1.0.5
 [1.0.4]: ../../releases/tag/v1.0.4
 [1.0.3]: ../../releases/tag/v1.0.3
