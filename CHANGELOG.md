@@ -2,6 +2,13 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.0.7] - 2026-12-18
+### Added
+- The All view of Results has a button that moves every orphan file to quarantine, on every page and of every type.
+
+### Changed
+- The permanent deletion button in Quarantine is labeled "Delete permanently" (pt_BR: "Apagar para sempre").
+
 ## [1.0.6] - 2026-12-16
 ### Added
 - GitHub releases are published automatically from the version tag, with the installation package attached.
@@ -43,6 +50,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.0.7]: ../../releases/tag/v1.0.7
 [1.0.6]: ../../releases/tag/v1.0.6
 [1.0.5]: ../../releases/tag/v1.0.5
 [1.0.4]: ../../releases/tag/v1.0.4

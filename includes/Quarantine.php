@@ -1,6 +1,6 @@
 <?php
 /**
- * Quarantine: move orphan files to a protected folder, restore them, or delete them for good.
+ * Quarantine: move orphan files to a protected folder, restore them, or delete them permanently.
  *
  * @package NIBWOZ\MediaCleanup
  */
@@ -64,7 +64,7 @@ final class Quarantine {
 		if ( ! self::scan_is_current() ) {
 			$messages[] = __( 'The scan is missing or out of date: files were uploaded or content was saved after it finished. Run a new scan first.', 'nibwoz-media-cleanup' );
 		}
-		if ( in_array( $class, array( 'converted', '' ), true ) ) {
+		if ( in_array( $class, array( 'converted', 'all', '' ), true ) ) {
 			$converter = Diagnostics::converted_blocker();
 			if ( '' !== $converter ) {
 				$messages[] = $converter;
@@ -115,7 +115,9 @@ final class Quarantine {
 		$deadline = microtime( true ) + Core::step_seconds();
 		$ids      = array_values( array_filter( array_map( 'absint', $ids ) ) );
 		do {
-			if ( '' !== $class ) {
+			if ( 'all' === $class ) {
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, path, bytes, mtime, class FROM %i WHERE status = 'found' ORDER BY id LIMIT %d", $files, self::ROWS ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table, read while it changes.
+			} elseif ( '' !== $class ) {
 				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, path, bytes, mtime, class FROM %i WHERE status = 'found' AND class = %s ORDER BY id LIMIT %d", $files, $class, self::ROWS ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table, read while it changes.
 			} elseif ( $ids ) {
 				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, path, bytes, mtime, class FROM %i WHERE status = 'found' AND id IN (" . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY id LIMIT %d', array_merge( array( $files ), $ids, array( self::ROWS ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; the IN list contains only %d placeholders.

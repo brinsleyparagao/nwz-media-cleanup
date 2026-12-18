@@ -215,7 +215,7 @@ final class Admin {
 			/* translators: 1: number of files, 2: total size. */
 			'restored' => sprintf( __( '%1$s files restored to their original place (%2$s).', 'nibwoz-media-cleanup' ), $count, $bytes ),
 			/* translators: 1: number of files, 2: total size. */
-			'deleted'  => sprintf( __( '%1$s files deleted for good (%2$s freed).', 'nibwoz-media-cleanup' ), $count, $bytes ),
+			'deleted'  => sprintf( __( '%1$s files deleted permanently (%2$s freed).', 'nibwoz-media-cleanup' ), $count, $bytes ),
 		);
 		if ( isset( $messages[ $key ] ) ) {
 			Ui::toast( $messages[ $key ] );
@@ -276,7 +276,7 @@ final class Admin {
 			__( 'Back up the site (files and database) before any cleanup.', 'nibwoz-media-cleanup' ),
 			__( 'Scan: reads the Media Library, the content (Elementor included) and the files. Nothing is changed.', 'nibwoz-media-cleanup' ),
 			__( 'Review the results and move files to quarantine. They leave the public folders but stay on the server.', 'nibwoz-media-cleanup' ),
-			__( 'Check the site. Restore a batch if anything is missing, or delete it for good to free the space.', 'nibwoz-media-cleanup' ),
+			__( 'Check the site. Restore a batch if anything is missing, or delete it permanently to free the space.', 'nibwoz-media-cleanup' ),
 		);
 		foreach ( $steps as $index => $step ) {
 			$ok = 'done' === $job['state'] && 1 === $index; // Only the scan step is known; the backup is the user's.
@@ -381,8 +381,13 @@ final class Admin {
 			if ( '' !== $class ) {
 				/* translators: 1: number of files, 2: total size. */
 				$confirm = sprintf( __( 'Move all %1$s files of this type (%2$s) to quarantine?', 'nibwoz-media-cleanup' ), number_format_i18n( $current['files'] ), size_format( $current['bytes'] ) ?: '0 B' );
-				echo '<button type="button" class="button button-primary" data-nwzmc-move="class" data-class="' . esc_attr( $class ) . '" data-nwzmc-confirm="' . esc_attr( $confirm ) . '">' . self::icon( 'vault' ) . esc_html__( 'Move all of this type to quarantine', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
+				$label   = __( 'Move all of this type to quarantine', 'nibwoz-media-cleanup' );
+			} else {
+				/* translators: 1: number of files, 2: total size. */
+				$confirm = sprintf( __( 'Move all %1$s orphan files, on every page and of every type (%2$s), to quarantine?', 'nibwoz-media-cleanup' ), number_format_i18n( $current['files'] ), size_format( $current['bytes'] ) ?: '0 B' );
+				$label   = __( 'Move all orphan files to quarantine', 'nibwoz-media-cleanup' );
 			}
+			echo '<button type="button" class="button button-primary" data-nwzmc-move="class" data-class="' . esc_attr( '' !== $class ? $class : 'all' ) . '" data-nwzmc-confirm="' . esc_attr( $confirm ) . '">' . self::icon( 'vault' ) . esc_html( $label ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 			echo '</div></div><div class="nwzmc-table-wrap"><table class="nwzmc-table"><caption class="screen-reader-text">' . esc_html__( 'Orphan files', 'nibwoz-media-cleanup' ) . '</caption><thead><tr>';
 			echo '<td class="nwzmc-check"><input type="checkbox" id="nwzmc-all" data-nwzmc-all aria-label="' . esc_attr__( 'Select all on this page', 'nibwoz-media-cleanup' ) . '"></td>';
 			echo '<th scope="col">' . esc_html__( 'File', 'nibwoz-media-cleanup' ) . '</th><th scope="col">' . esc_html__( 'Type', 'nibwoz-media-cleanup' ) . '</th><th scope="col">' . esc_html__( 'Size', 'nibwoz-media-cleanup' ) . '</th><th scope="col">' . esc_html__( 'Tied to', 'nibwoz-media-cleanup' ) . '</th></tr></thead><tbody>';
@@ -448,7 +453,7 @@ final class Admin {
 		self::page_head(
 			__( 'Quarantine', 'nibwoz-media-cleanup' ),
 			__( 'Moved files', 'nibwoz-media-cleanup' ),
-			__( 'Files wait here, out of public reach, until you restore them or delete them for good. The space is only freed when they are deleted.', 'nibwoz-media-cleanup' )
+			__( 'Files wait here, out of public reach, until you restore them or delete them permanently. The space is only freed when they are deleted.', 'nibwoz-media-cleanup' )
 		);
 		self::blockers_notice();
 		echo '<div class="nwz-stat-grid nwzmc-stats-2">';
@@ -482,8 +487,8 @@ final class Admin {
 				echo '<div class="nwz-actions">';
 				echo '<button type="button" class="button" data-nwzmc-release="restore" data-batch="' . esc_attr( $batch->batch ) . '">' . self::icon( 'undo' ) . esc_html__( 'Restore this batch', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 				/* translators: 1: number of files, 2: total size. */
-				$confirm = sprintf( __( 'Delete %1$s files (%2$s) for good? This cannot be undone.', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $batch->held ), size_format( (int) $batch->held_bytes ) ?: '0 B' );
-				echo '<button type="button" class="button nwz-button-danger" data-nwzmc-release="delete" data-batch="' . esc_attr( $batch->batch ) . '" data-nwzmc-confirm="' . esc_attr( $confirm ) . '">' . self::icon( 'trash' ) . esc_html__( 'Delete for good', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
+				$confirm = sprintf( __( 'Delete %1$s files (%2$s) permanently? This cannot be undone.', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $batch->held ), size_format( (int) $batch->held_bytes ) ?: '0 B' );
+				echo '<button type="button" class="button nwz-button-danger" data-nwzmc-release="delete" data-batch="' . esc_attr( $batch->batch ) . '" data-nwzmc-confirm="' . esc_attr( $confirm ) . '">' . self::icon( 'trash' ) . esc_html__( 'Delete permanently', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 				echo '</div>';
 			}
 			echo '</section>';
@@ -653,7 +658,7 @@ final class Admin {
 		self::ajax_guard();
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in ajax_guard().
 		$class = isset( $_POST['class'] ) ? sanitize_key( wp_unslash( $_POST['class'] ) ) : '';
-		$class = in_array( $class, Quarantine::CLASSES, true ) ? $class : '';
+		$class = in_array( $class, array_merge( Quarantine::CLASSES, array( 'all' ) ), true ) ? $class : '';
 		$batch = isset( $_POST['batch'] ) ? preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_POST['batch'] ) ) ) : '';
 		$ids   = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing

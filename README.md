@@ -13,7 +13,7 @@ Image converters and optimizers write extra files next to the originals: `photo.
 1. **Scan** (changes nothing): reads every Media Library item (original, sizes, `-scaled` original, formats in the metadata, image editor backups) and every address that points to the uploads folder in posts, Elementor data, custom fields, term and user data, widgets and options. Then it checks the files in the uploads root and in the year/month folders, in short resumable steps.
 2. **Review**: orphan files are grouped as *converted copies*, *old sizes* or *unrelated files*, each tied to the registered image that explains it. The list can be exported as CSV.
 3. **Quarantine**: selected files move to a protected folder with a random name inside uploads. Each file is checked again (size and modification time) right before it moves.
-4. **Restore or delete**: after checking the site, restore a batch to its original place or delete it for good.
+4. **Restore or delete**: after checking the site, restore a batch to its original place or delete it permanently.
 
 The screens are under **Tools > NWZ Media Cleanup**.
 
@@ -36,7 +36,7 @@ The screens are under **Tools > NWZ Media Cleanup**.
 | WordPress | 7.0 or later (tested up to 7.2) |
 | PHP | 8.3 or later |
 | Site type | Single site, multisite not supported |
-| Latest release | 1.0.5 |
+| Latest release | 1.0.7 |
 
 ## Installation
 
@@ -47,7 +47,7 @@ The screens are under **Tools > NWZ Media Cleanup**.
 Main features:
 - **Resumable scan**: Media Library, content and files, without SSH or WP-CLI (**Tools > NWZ Media Cleanup > Scan**).
 - **Classified results**: converted copies, old sizes and unrelated files, with CSV export (**Tools > NWZ Media Cleanup > Results**).
-- **Quarantine**: move, restore or delete by batch (**Tools > NWZ Media Cleanup > Quarantine**).
+- **Quarantine**: move selected files, one type or every orphan file at once; restore or delete by batch (**Tools > NWZ Media Cleanup > Quarantine**).
 - **Safety checks**: active converters, media offload, file access and other folders in uploads (**Tools > NWZ Media Cleanup > Diagnostics**).
 
 ## License

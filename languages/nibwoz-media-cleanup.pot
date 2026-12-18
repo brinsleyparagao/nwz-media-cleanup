@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T22:52:14+00:00\n"
-"Project-Id-Version: NIBWOZ Media Cleanup 1.0.6\n"
+"POT-Creation-Date: 2026-12-18T03:03:06+00:00\n"
+"Project-Id-Version: NIBWOZ Media Cleanup 1.0.7\n"
 "Report-Msgid-Bugs-To: https://github.com/brinsleyparagao/nwz-media-cleanup/issues\n"
 "X-Domain: nibwoz-media-cleanup\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -154,17 +154,17 @@ msgid "Results"
 msgstr ""
 
 #: includes/Admin.php:167
-#: includes/Admin.php:449
+#: includes/Admin.php:454
 msgid "Quarantine"
 msgstr ""
 
 #: includes/Admin.php:168
-#: includes/Admin.php:502
+#: includes/Admin.php:507
 msgid "Diagnostics"
 msgstr ""
 
 #: includes/Admin.php:169
-#: includes/Admin.php:550
+#: includes/Admin.php:555
 msgid "About"
 msgstr ""
 
@@ -197,7 +197,7 @@ msgstr ""
 #. translators: 1: number of files, 2: total size.
 #: includes/Admin.php:218
 #, php-format
-msgid "%1$s files deleted for good (%2$s freed)."
+msgid "%1$s files deleted permanently (%2$s freed)."
 msgstr ""
 
 #: includes/Admin.php:244
@@ -222,7 +222,7 @@ msgstr ""
 
 #. translators: %s: number of files.
 #: includes/Admin.php:255
-#: includes/Admin.php:456
+#: includes/Admin.php:461
 #, php-format
 msgid "%s file"
 msgid_plural "%s files"
@@ -231,7 +231,7 @@ msgstr[1] ""
 
 #: includes/Admin.php:256
 #: includes/Admin.php:339
-#: includes/Admin.php:386
+#: includes/Admin.php:391
 msgid "Orphan files"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 
 #. translators: %s: number of files.
 #: includes/Admin.php:259
-#: includes/Admin.php:456
+#: includes/Admin.php:461
 msgid "In quarantine"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgid "Review the results and move files to quarantine. They leave the public fo
 msgstr ""
 
 #: includes/Admin.php:279
-msgid "Check the site. Restore a batch if anything is missing, or delete it for good to free the space."
+msgid "Check the site. Restore a batch if anything is missing, or delete it permanently to free the space."
 msgstr ""
 
 #: includes/Admin.php:293
@@ -406,7 +406,7 @@ msgid "No orphan files of this type."
 msgstr ""
 
 #: includes/Admin.php:379
-#: includes/Admin.php:428
+#: includes/Admin.php:433
 msgid "Files"
 msgstr ""
 
@@ -424,356 +424,366 @@ msgstr ""
 msgid "Move all of this type to quarantine"
 msgstr ""
 
+#. translators: 1: number of files, 2: total size.
 #: includes/Admin.php:387
+#, php-format
+msgid "Move all %1$s orphan files, on every page and of every type (%2$s), to quarantine?"
+msgstr ""
+
+#: includes/Admin.php:388
+msgid "Move all orphan files to quarantine"
+msgstr ""
+
+#: includes/Admin.php:392
 msgid "Select all on this page"
 msgstr ""
 
-#: includes/Admin.php:388
+#: includes/Admin.php:393
 msgid "File"
 msgstr ""
 
-#: includes/Admin.php:388
+#: includes/Admin.php:393
 msgid "Type"
 msgstr ""
 
-#: includes/Admin.php:388
-#: includes/Admin.php:428
+#: includes/Admin.php:393
+#: includes/Admin.php:433
 msgid "Size"
 msgstr ""
 
-#: includes/Admin.php:388
+#: includes/Admin.php:393
 msgid "Tied to"
 msgstr ""
 
-#: includes/Admin.php:399
+#: includes/Admin.php:404
 msgid "Pages"
 msgstr ""
 
-#: includes/Admin.php:402
+#: includes/Admin.php:407
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: total pages.
-#: includes/Admin.php:405
+#: includes/Admin.php:410
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/Admin.php:407
+#: includes/Admin.php:412
 msgid "Next"
 msgstr ""
 
-#: includes/Admin.php:411
+#: includes/Admin.php:416
 msgid "Export this list (CSV)"
 msgstr ""
 
-#: includes/Admin.php:426
+#: includes/Admin.php:431
 msgid "Other folders in uploads (not scanned)"
 msgstr ""
 
-#: includes/Admin.php:427
+#: includes/Admin.php:432
 msgid "Data of plugins and themes. This plugin never changes them. A folder whose plugin is no longer active may be leftover data that you can review and remove by hand."
 msgstr ""
 
-#: includes/Admin.php:428
+#: includes/Admin.php:433
 msgid "Folder"
 msgstr ""
 
-#: includes/Admin.php:428
+#: includes/Admin.php:433
 msgid "Belongs to"
 msgstr ""
 
-#: includes/Admin.php:430
+#: includes/Admin.php:435
 msgid "Unknown"
 msgstr ""
 
-#: includes/Admin.php:434
+#: includes/Admin.php:439
 msgid "active"
 msgstr ""
 
-#: includes/Admin.php:434
+#: includes/Admin.php:439
 msgid "not active"
 msgstr ""
 
 #. translators: %s: folder size, such as 120 MB. Shown when measuring stopped early.
-#: includes/Admin.php:438
+#: includes/Admin.php:443
 #, php-format
 msgid "at least %s"
 msgstr ""
 
-#: includes/Admin.php:450
+#: includes/Admin.php:455
 msgid "Moved files"
 msgstr ""
 
-#: includes/Admin.php:451
-msgid "Files wait here, out of public reach, until you restore them or delete them for good. The space is only freed when they are deleted."
+#: includes/Admin.php:456
+msgid "Files wait here, out of public reach, until you restore them or delete them permanently. The space is only freed when they are deleted."
 msgstr ""
 
-#: includes/Admin.php:457
+#: includes/Admin.php:462
 msgid "Batches"
 msgstr ""
 
-#: includes/Admin.php:460
+#: includes/Admin.php:465
 msgid "Nothing has been moved to quarantine yet."
 msgstr ""
 
 #. translators: %s: folder name inside uploads.
-#: includes/Admin.php:464
+#: includes/Admin.php:469
 #, php-format
 msgid "Folder: uploads/%s/ (protected against public access on Apache and LiteSpeed; on Nginx the random name keeps it hidden)."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/Admin.php:469
+#: includes/Admin.php:474
 #, php-format
 msgid "Batch of %s"
 msgstr ""
 
-#: includes/Admin.php:470
+#: includes/Admin.php:475
 msgid "Waiting for review"
 msgstr ""
 
-#: includes/Admin.php:470
+#: includes/Admin.php:475
 msgid "Closed"
 msgstr ""
 
-#: includes/Admin.php:474
+#: includes/Admin.php:479
 msgid "Files moved"
 msgstr ""
 
-#: includes/Admin.php:475
+#: includes/Admin.php:480
 msgid "Still in quarantine"
 msgstr ""
 
-#: includes/Admin.php:476
+#: includes/Admin.php:481
 msgid "Problems"
 msgstr ""
 
-#: includes/Admin.php:481
+#: includes/Admin.php:486
 msgid "I checked the site and these files are not needed."
 msgstr ""
 
-#: includes/Admin.php:481
+#: includes/Admin.php:486
 msgid "Required only to delete. Deleting cannot be undone; restoring is always possible before that."
 msgstr ""
 
-#: includes/Admin.php:483
+#: includes/Admin.php:488
 msgid "Restore this batch"
 msgstr ""
 
 #. translators: 1: number of files, 2: total size.
-#: includes/Admin.php:485
+#: includes/Admin.php:490
 #, php-format
-msgid "Delete %1$s files (%2$s) for good? This cannot be undone."
+msgid "Delete %1$s files (%2$s) permanently? This cannot be undone."
 msgstr ""
 
-#: includes/Admin.php:486
-msgid "Delete for good"
-msgstr ""
-
-#: includes/Admin.php:499
-msgid "Yes"
-msgstr ""
-
-#: includes/Admin.php:500
-msgid "No"
-msgstr ""
-
-#: includes/Admin.php:503
-msgid "Environment and safety"
+#: includes/Admin.php:491
+msgid "Delete permanently"
 msgstr ""
 
 #: includes/Admin.php:504
+msgid "Yes"
+msgstr ""
+
+#: includes/Admin.php:505
+msgid "No"
+msgstr ""
+
+#: includes/Admin.php:508
+msgid "Environment and safety"
+msgstr ""
+
+#: includes/Admin.php:509
 msgid "Checks that decide whether files can be moved safely on this site."
 msgstr ""
 
-#: includes/Admin.php:507
+#: includes/Admin.php:512
 msgid "Safety checks"
 msgstr ""
 
-#: includes/Admin.php:510
+#: includes/Admin.php:515
 msgid "Single site"
 msgstr ""
 
-#: includes/Admin.php:510
+#: includes/Admin.php:515
 msgid "Multisite: not supported"
 msgstr ""
 
-#: includes/Admin.php:511
+#: includes/Admin.php:516
 msgid "Uploads folder writable"
 msgstr ""
 
-#: includes/Admin.php:512
+#: includes/Admin.php:517
 msgid "Direct file access"
 msgstr ""
 
-#: includes/Admin.php:512
+#: includes/Admin.php:517
 msgid "No (FTP credentials required)"
 msgstr ""
 
-#: includes/Admin.php:513
+#: includes/Admin.php:518
 msgid "Media offload"
 msgstr ""
 
-#: includes/Admin.php:513
-#: includes/Admin.php:514
-#: includes/Admin.php:515
+#: includes/Admin.php:518
+#: includes/Admin.php:519
+#: includes/Admin.php:520
 msgid "None"
 msgstr ""
 
-#: includes/Admin.php:514
+#: includes/Admin.php:519
 msgid "Active image converters"
 msgstr ""
 
-#: includes/Admin.php:515
+#: includes/Admin.php:520
 msgid "WebP/AVIF rewrite rules"
 msgstr ""
 
-#: includes/Admin.php:519
+#: includes/Admin.php:524
 msgid "Rewrite rules for WebP or AVIF were found. If the converter that wrote them is gone, remove the rules by hand after the cleanup; until then, keep converted copies in quarantine and check the site."
 msgstr ""
 
-#: includes/Admin.php:521
+#: includes/Admin.php:526
 msgid "Environment"
 msgstr ""
 
-#: includes/Admin.php:526
+#: includes/Admin.php:531
 msgid "Uploads folder"
 msgstr ""
 
-#: includes/Admin.php:527
+#: includes/Admin.php:532
 msgid "Address path searched in content"
 msgstr ""
 
-#: includes/Admin.php:528
+#: includes/Admin.php:533
 msgid "Time per step"
 msgstr ""
 
-#: includes/Admin.php:534
+#: includes/Admin.php:539
 msgid "Limits"
 msgstr ""
 
-#: includes/Admin.php:536
+#: includes/Admin.php:541
 msgid "Images referenced only in theme or plugin files (PHP, CSS, JavaScript) are not seen. Keep moved files in quarantine while you check the pages that use custom designs."
 msgstr ""
 
-#: includes/Admin.php:537
+#: includes/Admin.php:542
 msgid "Images loaded from other sites or apps (newsletters, other domains) are not seen. Unrelated files deserve the closest look."
 msgstr ""
 
-#: includes/Admin.php:538
+#: includes/Admin.php:543
 msgid "Themes that create sizes on demand (old resize scripts) recreate them on the next visit if needed."
 msgstr ""
 
-#: includes/Admin.php:549
+#: includes/Admin.php:554
 msgid "Information"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/Admin.php:552
+#: includes/Admin.php:557
 #, php-format
 msgid "Development, environment, support and storage of %s."
 msgstr ""
 
-#: includes/Admin.php:553
+#: includes/Admin.php:558
 msgid "Development"
 msgstr ""
 
-#: includes/Admin.php:554
+#: includes/Admin.php:559
 msgid "Developer"
 msgstr ""
 
-#: includes/Admin.php:555
+#: includes/Admin.php:560
 msgid "Company"
 msgstr ""
 
-#: includes/Admin.php:556
+#: includes/Admin.php:561
 msgid "Installed version"
 msgstr ""
 
-#: includes/Admin.php:557
+#: includes/Admin.php:562
 msgid "Interface kit"
 msgstr ""
 
-#: includes/Admin.php:558
+#: includes/Admin.php:563
 msgid "Support and documentation"
 msgstr ""
 
-#: includes/Admin.php:559
+#: includes/Admin.php:564
 msgid "For questions about the plugin or services, use the official company channels."
 msgstr ""
 
-#: includes/Admin.php:560
+#: includes/Admin.php:565
 msgid "Knowledge base"
 msgstr ""
 
-#: includes/Admin.php:561
+#: includes/Admin.php:566
 msgid "Open a ticket"
 msgstr ""
 
-#: includes/Admin.php:562
+#: includes/Admin.php:567
 msgid "About NIBWOZ"
 msgstr ""
 
-#: includes/Admin.php:563
+#: includes/Admin.php:568
 msgid "Hosting, WordPress, domains, development and technical support."
 msgstr ""
 
-#: includes/Admin.php:564
+#: includes/Admin.php:569
 msgid "NIBWOZ website"
 msgstr ""
 
-#: includes/Admin.php:565
+#: includes/Admin.php:570
 msgid "About the company"
 msgstr ""
 
-#: includes/Admin.php:566
+#: includes/Admin.php:571
 msgid "Storage and connections"
 msgstr ""
 
-#: includes/Admin.php:567
+#: includes/Admin.php:572
 msgid "NIBWOZ privacy policy"
 msgstr ""
 
-#: includes/Admin.php:568
+#: includes/Admin.php:573
 msgid "Uninstall"
 msgstr ""
 
-#: includes/Admin.php:571
+#: includes/Admin.php:576
 msgid "Scan results are stored in the site database (tables <code>nwzmc_refs</code>, <code>nwzmc_files</code> and <code>nwzmc_quarantine</code>, options <code>nwzmc_*</code>)."
 msgstr ""
 
-#: includes/Admin.php:572
+#: includes/Admin.php:577
 msgid "Quarantined files stay inside the uploads folder, in a protected folder with a random name."
 msgstr ""
 
-#: includes/Admin.php:573
+#: includes/Admin.php:578
 msgid "No external connections. Nothing is sent to NIBWOZ."
 msgstr ""
 
-#: includes/Admin.php:574
+#: includes/Admin.php:579
 msgid "Uninstalling keeps everything unless \"Delete all data on uninstall\" is on. Quarantined files are never deleted by uninstalling."
 msgstr ""
 
-#: includes/Admin.php:591
+#: includes/Admin.php:596
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: includes/Admin.php:592
+#: includes/Admin.php:597
 msgid "Removes the plugin tables and options. Files still in quarantine are kept, with their records, so they can be restored later."
 msgstr ""
 
-#: includes/Admin.php:595
+#: includes/Admin.php:600
 msgid "Off is the safe default."
 msgstr ""
 
-#: includes/Admin.php:596
+#: includes/Admin.php:601
 msgid "Save preference"
 msgstr ""
 
-#: includes/Admin.php:601
-#: includes/Admin.php:616
-#: includes/Admin.php:707
+#: includes/Admin.php:606
+#: includes/Admin.php:621
+#: includes/Admin.php:712
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -810,18 +820,18 @@ msgid "The scan is missing or out of date: files were uploaded or content was sa
 msgstr ""
 
 #: includes/Quarantine.php:105
-#: includes/Quarantine.php:186
+#: includes/Quarantine.php:188
 msgid "The filesystem is not available."
 msgstr ""
 
 #. translators: %s: file path relative to the uploads folder.
-#: includes/Quarantine.php:150
+#: includes/Quarantine.php:152
 #, php-format
 msgid "Could not move %s."
 msgstr ""
 
 #. translators: %s: file path relative to the uploads folder.
-#: includes/Quarantine.php:213
+#: includes/Quarantine.php:215
 #, php-format
 msgid "Could not process %s."
 msgstr ""

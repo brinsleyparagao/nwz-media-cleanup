@@ -4,7 +4,7 @@ Tags: media cleanup, orphan files, unused images, webp, uploads
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Finds orphan files in the uploads folder, such as copies left by removed image c
 
 Image converters and optimizers often write extra files next to your originals: `photo.webp`, `photo.jpg.webp`, `photo-300x200.avif`. When the plugin is removed, those files stay behind. The Media Library only knows the originals, so the leftovers keep using disk space and nobody can tell what is what.
 
-NIBWOZ Media Cleanup compares the files in your uploads folder with everything WordPress knows about them and lists the files nothing refers to. You review them, move them to a protected quarantine, check the site, and only then delete them for good.
+NIBWOZ Media Cleanup compares the files in your uploads folder with everything WordPress knows about them and lists the files nothing refers to. You review them, move them to a protected quarantine, check the site, and only then delete them permanently.
 
 **What counts as "in use" (always kept)**
 
@@ -62,7 +62,7 @@ No. The scan only reads the database and the file list. Files are moved only whe
 
 = Are deleted files gone right away? =
 
-No. Files first go to quarantine, where they can be restored at any time. They are deleted only when you choose "Delete for good" on a batch and confirm that you checked the site.
+No. Files first go to quarantine, where they can be restored at any time. They are deleted only when you choose "Delete permanently" on a batch and confirm that you checked the site.
 
 = Does it work with Elementor? =
 
@@ -85,6 +85,10 @@ Not in this version. Moves are blocked on multisite.
 By default, nothing is removed. If you turn on "Delete all data on uninstall" (About screen), the plugin tables and options are removed. Files still in quarantine are never deleted by uninstalling, and their records are kept so they can still be found.
 
 == Changelog ==
+
+= 1.0.7 =
+* The All view of Results has a button that moves every orphan file to quarantine, on every page and of every type.
+* The permanent deletion button in Quarantine is labeled "Delete permanently" (pt_BR: "Apagar para sempre").
 
 = 1.0.6 =
 * GitHub releases are published automatically from the version tag, with the installation package attached.
@@ -111,6 +115,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 * First release: resumable scan of the Media Library, content (Elementor included) and uploads files; classification of orphan files; quarantine with restore and permanent deletion; safety checks; CSV export; English and Brazilian Portuguese.
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Move every orphan file at once from the All view. Scan results and quarantined files are kept.
 
 = 1.0.6 =
 Release process update. No functional changes; scan results and quarantined files are kept.
