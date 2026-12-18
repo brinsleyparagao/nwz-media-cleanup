@@ -4,7 +4,7 @@ Tags: media cleanup, orphan files, unused images, webp, uploads
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,8 +39,9 @@ NIBWOZ Media Cleanup compares the files in your uploads folder with everything W
 
 **Thumbnails**
 
-* Lists the image sizes registered by WordPress, the theme and plugins, marks repeated sizes (same dimensions under different names) and lets you switch off the ones the site does not use. The thumbnail size the Media Library needs is always kept.
-* Recreates the sizes of every image from its original file, in short steps that resume where they stopped.
+* Analyzes every size: images that have it, files on disk, space used, files that appear in content, missing files and sizes left by removed themes or plugins.
+* Lists the image sizes registered by WordPress, the theme and plugins in blocks (WordPress sizes, then by size), marks repeated sizes (same dimensions under different names) and lets you switch off a whole block or single sizes. The thumbnail size the Media Library needs is always kept.
+* Recreates the sizes of every image from its original file, in 1 to 4 parallel threads and short steps that resume where they stopped.
 * Optionally deletes the files of sizes that are no longer created. Files that appear in content are kept, which needs a current scan. Deleted files do not go to quarantine, so back up the uploads folder first.
 * "Fix records only" removes from each image record the sizes whose files no longer exist, without creating or deleting files.
 
@@ -48,7 +49,7 @@ NIBWOZ Media Cleanup compares the files in your uploads folder with everything W
 
 NIBWOZ Media Cleanup does not collect personal data, does not use cookies, sends no telemetry and makes no requests to external services. Everything happens on your server.
 
-Scan results are stored in three database tables created by the plugin (`{prefix}nwzmc_refs`, `{prefix}nwzmc_files`, `{prefix}nwzmc_quarantine`). The sizes you switch off and the last thumbnails job are stored in the `nwzmc_settings` and `nwzmc_thumbs_job` options. Quarantined files stay inside your uploads folder, in a folder with a random name protected by `.htaccess` and an `index.php` file.
+Scan results are stored in three database tables created by the plugin (`{prefix}nwzmc_refs`, `{prefix}nwzmc_files`, `{prefix}nwzmc_quarantine`). The sizes you switch off and the last thumbnails job are stored in the `nwzmc_settings`, `nwzmc_thumbs_job`, `nwzmc_thumbs_w0` to `nwzmc_thumbs_w3` and `nwzmc_thumbs_analysis` options. Quarantined files stay inside your uploads folder, in a folder with a random name protected by `.htaccess` and an `index.php` file.
 
 The About screen links to the NIBWOZ website, knowledge base and privacy policy; these links only open when you click them.
 
@@ -93,6 +94,11 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 
 == Changelog ==
 
+= 1.2.0 =
+* Size analysis: for every size, the images that have it, the files on disk, the space they use, the files that appear in content and the missing files, plus the sizes left by removed themes or plugins.
+* Image sizes grouped in blocks (WordPress sizes, then small, medium, large and extra large), each with a box that switches the whole block on or off; single switches still work.
+* Analyzing, recreating and fixing run in 1 to 4 parallel threads.
+
 = 1.1.0 =
 * Thumbnails screen: switch off unused or repeated image sizes, recreate the sizes of every image, optionally delete the files of sizes no longer created (files used in content are kept), and fix image records whose size files are missing.
 * The Stop button on the Scan screen stays hidden until a scan runs.
@@ -126,6 +132,9 @@ By default, nothing is removed. If you turn on "Delete all data on uninstall" (A
 * First release: resumable scan of the Media Library, content (Elementor included) and uploads files; classification of orphan files; quarantine with restore and permanent deletion; safety checks; CSV export; English and Brazilian Portuguese.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Size analysis, size blocks and parallel threads on the Thumbnails screen. Settings, scan results and quarantined files are kept.
 
 = 1.1.0 =
 New Thumbnails screen. Back up the uploads folder before deleting old thumbnails. Scan results and quarantined files are kept.

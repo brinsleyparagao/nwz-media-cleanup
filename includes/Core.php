@@ -33,7 +33,7 @@ final class Core {
 	 */
 	public static function settings(): array {
 		$saved = get_option( 'nwzmc_settings', array() );
-		return array_replace( array( 'uninstall_cleanup' => 0, 'disabled_sizes' => array() ), is_array( $saved ) ? $saved : array() );
+		return array_replace( array( 'uninstall_cleanup' => 0, 'disabled_sizes' => array(), 'workers' => 2 ), is_array( $saved ) ? $saved : array() );
 	}
 
 	/**
@@ -152,16 +152,16 @@ final class Core {
 	/**
 	 * Short lock so two tabs never run the same step at the same time.
 	 */
-	public static function lock(): bool {
-		if ( get_transient( 'nwzmc_lock' ) ) {
+	public static function lock( string $key = '' ): bool {
+		if ( get_transient( 'nwzmc_lock' . $key ) ) {
 			return false;
 		}
-		set_transient( 'nwzmc_lock', 1, 120 );
+		set_transient( 'nwzmc_lock' . $key, 1, 120 );
 		return true;
 	}
 
-	public static function unlock(): void {
-		delete_transient( 'nwzmc_lock' );
+	public static function unlock( string $key = '' ): void {
+		delete_transient( 'nwzmc_lock' . $key );
 	}
 
 	/**

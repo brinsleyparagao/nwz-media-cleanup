@@ -138,3 +138,27 @@
 .nwz-ui.nwzmc .button[hidden] {
 	display: none;
 }
+
+/* Thumbnails: sizes grouped in blocks */
+.nwzmc .nwzmc-block {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid var(--nwz-stroke-2);
+	border-radius: var(--nwz-radius);
+}
+
+.nwzmc .nwzmc-block legend {
+	padding: 0 6px;
+	font-weight: 600;
+}
+
+.nwzmc .nwzmc-block-all {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 12px;
+}
+
+.nwzmc .nwzmc-block .nwzmc-sizes {
+	margin: 0;
+}

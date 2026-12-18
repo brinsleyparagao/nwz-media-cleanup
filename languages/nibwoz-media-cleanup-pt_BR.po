@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ Media Cleanup 1.1.0\n"
+"Project-Id-Version: NIBWOZ Media Cleanup 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/brinsleyparagao/nwz-media-cleanup/issues\n"
 "Last-Translator: Brinsley Aragão <brinsleyparagao@gmail.com>\n"
 "Language-Team: Português do Brasil\n"
@@ -73,13 +73,13 @@ msgstr "%1$s arquivos movidos (%2$s)."
 
 #. translators: 1: images processed, 2: total images.
 #: includes/Admin.php:78
-#: includes/Admin.php:687
+#: includes/Admin.php:753
 #, php-format
 msgid "%1$s of %2$s images processed."
 msgstr "%1$s de %2$s imagens processadas."
 
 #: includes/Admin.php:79
-#: includes/Admin.php:685
+#: includes/Admin.php:751
 msgid "Stopped. Continue to finish."
 msgstr "Parado. Continue para terminar."
 
@@ -170,7 +170,7 @@ msgid "Quarantine"
 msgstr "Quarentena"
 
 #: includes/Admin.php:174
-#: includes/Admin.php:640
+#: includes/Admin.php:641
 msgid "Thumbnails"
 msgstr "Miniaturas"
 
@@ -215,8 +215,8 @@ msgid "Image sizes saved. They apply to new uploads and to the next recreation."
 msgstr "Tamanhos de imagem salvos. Valem para novos envios e para a próxima recriação."
 
 #: includes/Admin.php:227
-msgid "Thumbnails job finished. See the report below."
-msgstr "Tarefa de miniaturas concluída. Veja o relatório abaixo."
+msgid "Thumbnails job finished. See the results below."
+msgstr "Tarefa de miniaturas concluída. Veja os resultados abaixo."
 
 #. translators: 1: number of files, 2: total size.
 #: includes/Admin.php:230
@@ -292,7 +292,7 @@ msgid "Last scan"
 msgstr "Última varredura"
 
 #: includes/Admin.php:281
-#: includes/Admin.php:712
+#: includes/Admin.php:792
 msgid "Finished"
 msgstr "Concluída em"
 
@@ -363,7 +363,7 @@ msgid "Paused. Continue to finish the scan."
 msgstr "Pausada. Continue para concluir a varredura."
 
 #: includes/Admin.php:322
-#: includes/Admin.php:685
+#: includes/Admin.php:751
 msgid "Ready."
 msgstr "Pronto."
 
@@ -384,7 +384,7 @@ msgid "Start scan"
 msgstr "Iniciar varredura"
 
 #: includes/Admin.php:330
-#: includes/Admin.php:705
+#: includes/Admin.php:785
 msgid "Stop"
 msgstr "Parar"
 
@@ -821,131 +821,233 @@ msgid "Save preference"
 msgstr "Salvar preferência"
 
 #: includes/Admin.php:622
-#: includes/Admin.php:735
-#: includes/Admin.php:788
-#: includes/Admin.php:879
+#: includes/Admin.php:830
+#: includes/Admin.php:889
+#: includes/Admin.php:980
 msgid "You do not have permission to do this."
 msgstr "Você não tem permissão para fazer isso."
 
-#: includes/Admin.php:641
+#: includes/Admin.php:642
 msgid "Image sizes and thumbnails"
 msgstr "Tamanhos de imagem e miniaturas"
 
-#: includes/Admin.php:642
-msgid "Choose which sizes WordPress creates, recreate them for every image and fix image records. Runs in short steps while this screen is open."
-msgstr "Escolha quais tamanhos o WordPress cria, recrie-os em todas as imagens e corrija os registros das imagens. Roda em etapas curtas enquanto esta tela estiver aberta."
+#: includes/Admin.php:643
+msgid "Analyze the sizes, choose which ones WordPress creates, recreate them for every image and fix image records. Runs in short steps while this screen is open."
+msgstr "Analise os tamanhos, escolha quais o WordPress cria, recrie-os em todas as imagens e corrija os registros das imagens. Roda em etapas curtas enquanto esta tela estiver aberta."
 
-#: includes/Admin.php:645
+#: includes/Admin.php:646
 msgid "Back up the uploads folder before recreating with \"Delete old thumbnails\" on: deleted files do not go to quarantine and cannot be restored."
 msgstr "Faça backup da pasta uploads antes de recriar com \"Apagar miniaturas antigas\" ligado: os arquivos apagados não passam pela quarentena e não podem ser restaurados."
 
-#: includes/Admin.php:647
+#: includes/Admin.php:649
+msgid "Size analysis"
+msgstr "Análise dos tamanhos"
+
+#: includes/Admin.php:651
+msgid "No analysis yet. \"Analyze sizes\" counts, for every size, the images that have it, the files on disk, the space they use, the files that appear in content and the missing files. Nothing is changed."
+msgstr "Ainda não há análise. \"Analisar tamanhos\" conta, para cada tamanho, as imagens que o têm, os arquivos no disco, o espaço que ocupam, os arquivos que aparecem no conteúdo e os arquivos que faltam. Nada é alterado."
+
+#. translators: %s: total size.
+#: includes/Admin.php:669
+#, php-format
+msgid "up to %s"
+msgstr "até %s"
+
+#: includes/Admin.php:672
+msgid "Analyzed"
+msgstr "Analisado em"
+
+#: includes/Admin.php:673
+msgid "Images"
+msgstr "Imagens"
+
+#: includes/Admin.php:674
+msgid "Thumbnail files"
+msgstr "Arquivos de miniaturas"
+
+#: includes/Admin.php:675
+msgid "Missing files (fix with \"Fix records only\")"
+msgstr "Arquivos faltando (corrija com \"Só corrigir registros\")"
+
+#: includes/Admin.php:676
+msgid "Files of switched-off or unregistered sizes"
+msgstr "Arquivos de tamanhos desligados ou não registrados"
+
+#: includes/Admin.php:680
+msgid "The \"in content\" numbers come from the scan: run a scan, then analyze again."
+msgstr "Os números \"no conteúdo\" vêm da varredura: faça uma varredura e analise de novo."
+
+#: includes/Admin.php:682
+msgid "Recreating with \"Delete old thumbnails\" frees the space of switched-off and unregistered sizes, except files that appear in content. A size used only by the theme templates does not appear in content: switch off only the sizes you know the site does not use."
+msgstr "Recriar com \"Apagar miniaturas antigas\" libera o espaço dos tamanhos desligados e não registrados, exceto os arquivos que aparecem no conteúdo. Um tamanho usado só pelos modelos do tema não aparece no conteúdo: desligue apenas os tamanhos que você sabe que o site não usa."
+
+#: includes/Admin.php:684
+msgid "Sizes no longer registered"
+msgstr "Tamanhos que não estão mais registrados"
+
+#: includes/Admin.php:684
+msgid "Left by themes or plugins that were removed. Nothing creates them anymore."
+msgstr "Deixados por temas ou plugins removidos. Nada mais os cria."
+
+#: includes/Admin.php:694
 msgid "Image sizes"
 msgstr "Tamanhos de imagem"
 
-#: includes/Admin.php:648
+#: includes/Admin.php:695
 msgid "Sizes registered by WordPress, the theme and plugins. A size switched off is no longer created for new uploads or when recreating; the site then shows the nearest larger size. Switching off takes effect only while this plugin is active."
 msgstr "Tamanhos registrados pelo WordPress, pelo tema e por plugins. Um tamanho desligado deixa de ser criado em novos envios e ao recriar; o site passa a mostrar o tamanho maior mais próximo. O desligamento só vale enquanto este plugin estiver ativo."
 
-#. translators: 1: width in pixels (0 = any), 2: height in pixels (0 = any).
-#: includes/Admin.php:654
+#: includes/Admin.php:699
+msgid "WordPress sizes"
+msgstr "Tamanhos do WordPress"
+
+#: includes/Admin.php:700
+msgid "Small: up to 300 px"
+msgstr "Pequenos: até 300 px"
+
+#: includes/Admin.php:701
+msgid "Medium: 301 to 800 px"
+msgstr "Médios: de 301 a 800 px"
+
+#: includes/Admin.php:702
+msgid "Large: 801 to 1,600 px"
+msgstr "Grandes: de 801 a 1.600 px"
+
+#: includes/Admin.php:703
+msgid "Extra large: over 1,600 px"
+msgstr "Muito grandes: acima de 1.600 px"
+
+#: includes/Admin.php:710
+msgid "Whole block"
+msgstr "Bloco inteiro"
+
+#. translators: 1: width in pixels (∞ = any), 2: height in pixels (∞ = any).
+#: includes/Admin.php:715
 #, php-format
 msgid "%1$s × %2$s px"
 msgstr "%1$s × %2$s px"
 
-#: includes/Admin.php:655
+#: includes/Admin.php:716
 msgid "cropped"
 msgstr "recortado"
 
 #. translators: %s: name of the size with the same dimensions.
-#: includes/Admin.php:658
+#: includes/Admin.php:719
 #, php-format
 msgid "repeats %s"
 msgstr "repete %s"
 
-#: includes/Admin.php:661
+#: includes/Admin.php:725
 msgid "always created: the Media Library uses it"
 msgstr "sempre criado: a Biblioteca de Mídia usa"
 
 #. translators: %s: list of size names.
-#: includes/Admin.php:678
+#: includes/Admin.php:743
 #, php-format
 msgid "Repeated sizes: %s. They create identical files under different names."
 msgstr "Tamanhos repetidos: %s. Eles criam arquivos idênticos com nomes diferentes."
 
-#: includes/Admin.php:679
+#: includes/Admin.php:744
 msgid "Switch off repeated sizes"
 msgstr "Desligar tamanhos repetidos"
 
-#: includes/Admin.php:683
-msgid "Recreate and fix"
-msgstr "Recriar e corrigir"
+#: includes/Admin.php:749
+msgid "Analyze, recreate and fix"
+msgstr "Analisar, recriar e corrigir"
 
-#: includes/Admin.php:685
+#: includes/Admin.php:751
 msgid "Finished."
 msgstr "Concluído."
 
-#: includes/Admin.php:689
+#: includes/Admin.php:755
 msgid "Thumbnails progress"
 msgstr "Progresso das miniaturas"
 
-#: includes/Admin.php:695
+#: includes/Admin.php:764
+msgid "Parallel threads"
+msgstr "Threads em paralelo"
+
+#: includes/Admin.php:765
+msgid "Images processed at the same time. More threads finish sooner but load the server more; use 1 or 2 on shared hosting."
+msgstr "Imagens processadas ao mesmo tempo. Mais threads terminam antes, mas pesam mais no servidor; use 1 ou 2 em hospedagem compartilhada."
+
+#: includes/Admin.php:766
+msgid "threads"
+msgstr "threads"
+
+#: includes/Admin.php:774
 msgid "Delete old thumbnails"
 msgstr "Apagar miniaturas antigas"
 
-#: includes/Admin.php:696
+#: includes/Admin.php:775
 msgid "When recreating, deletes the files of sizes that are no longer created (removed or switched off). Files that appear in content are kept. Needs a current scan."
 msgstr "Ao recriar, apaga os arquivos dos tamanhos que não são mais criados (removidos ou desligados). Arquivos que aparecem no conteúdo são mantidos. Exige uma varredura atual."
 
-#: includes/Admin.php:701
+#: includes/Admin.php:780
 msgid "Continue"
 msgstr "Continuar"
 
-#: includes/Admin.php:703
-#: includes/Admin.php:713
+#: includes/Admin.php:782
+msgid "Analyze sizes"
+msgstr "Analisar tamanhos"
+
+#: includes/Admin.php:783
+#: includes/Admin.php:793
 msgid "Recreate thumbnails"
 msgstr "Recriar miniaturas"
 
-#: includes/Admin.php:704
-#: includes/Admin.php:713
+#: includes/Admin.php:784
+#: includes/Admin.php:793
 msgid "Fix records only"
 msgstr "Só corrigir registros"
 
-#: includes/Admin.php:706
-msgid "\"Fix records only\" removes from each image record the sizes whose files no longer exist; no file is created or deleted. After either job, run a new scan before moving files to quarantine."
-msgstr "\"Só corrigir registros\" tira do registro de cada imagem os tamanhos cujos arquivos não existem mais; nenhum arquivo é criado ou apagado. Depois de qualquer uma das tarefas, faça uma nova varredura antes de mover arquivos para a quarentena."
+#: includes/Admin.php:786
+msgid "\"Fix records only\" removes from each image record the sizes whose files no longer exist; no file is created or deleted. After recreating or fixing, run a new scan before moving files to quarantine."
+msgstr "\"Só corrigir registros\" tira do registro de cada imagem os tamanhos cujos arquivos não existem mais; nenhum arquivo é criado ou apagado. Depois de recriar ou corrigir, faça uma nova varredura antes de mover arquivos para a quarentena."
 
-#: includes/Admin.php:709
+#: includes/Admin.php:789
 msgid "Last job"
 msgstr "Última tarefa"
 
-#: includes/Admin.php:713
+#: includes/Admin.php:793
 msgid "Job"
 msgstr "Tarefa"
 
-#: includes/Admin.php:714
+#: includes/Admin.php:794
 msgid "Images processed"
 msgstr "Imagens processadas"
 
-#: includes/Admin.php:715
+#: includes/Admin.php:795
 msgid "Images recreated"
 msgstr "Imagens recriadas"
 
-#: includes/Admin.php:716
+#: includes/Admin.php:796
 msgid "Records fixed (sizes removed)"
 msgstr "Registros corrigidos (tamanhos removidos)"
 
-#: includes/Admin.php:717
+#: includes/Admin.php:797
 msgid "Old thumbnails deleted"
 msgstr "Miniaturas antigas apagadas"
 
-#: includes/Admin.php:718
+#: includes/Admin.php:798
 msgid "Kept: used in content"
 msgstr "Mantidas: usadas no conteúdo"
 
-#: includes/Admin.php:719
+#: includes/Admin.php:799
 msgid "Images with errors"
 msgstr "Imagens com erro"
+
+#. translators: 1: number of files, 2: total size, 3: files that appear in content.
+#: includes/Admin.php:820
+#, php-format
+msgid "%1$s files · %2$s · %3$s in content"
+msgstr "%1$s arquivos · %2$s · %3$s no conteúdo"
+
+#. translators: %s: number of missing files.
+#: includes/Admin.php:823
+#, php-format
+msgid "%s missing"
+msgstr "%s faltando"
 
 #: includes/Diagnostics.php:102
 msgid "Multisite networks are not supported: each site keeps its uploads in a different folder."
@@ -996,21 +1098,21 @@ msgstr "Não foi possível mover %s."
 msgid "Could not process %s."
 msgstr "Não foi possível processar %s."
 
-#: includes/Thumbs.php:114
+#: includes/Thumbs.php:206
 msgid "Deleting old thumbnails needs a current scan, so that files used in content are kept. Run a new scan first."
 msgstr "Apagar miniaturas antigas exige uma varredura atual, para manter os arquivos usados no conteúdo. Faça uma nova varredura primeiro."
 
-#: includes/Thumbs.php:207
-#: includes/Thumbs.php:259
+#: includes/Thumbs.php:361
+#: includes/Thumbs.php:413
 msgid "the original file is missing"
 msgstr "o arquivo original não existe"
 
-#: includes/Thumbs.php:217
+#: includes/Thumbs.php:371
 msgid "the sizes could not be created"
 msgstr "não foi possível criar os tamanhos"
 
 #. translators: 1: attachment ID, 2: reason.
-#: includes/Thumbs.php:293
+#: includes/Thumbs.php:447
 #, php-format
 msgid "Image #%1$d: %2$s."
 msgstr "Imagem nº %1$d: %2$s."

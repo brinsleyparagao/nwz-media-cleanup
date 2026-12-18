@@ -224,7 +224,7 @@ final class Admin {
 		$messages = array(
 			'saved'    => __( 'Preference saved.', 'nibwoz-media-cleanup' ),
 			'sizes'    => __( 'Image sizes saved. They apply to new uploads and to the next recreation.', 'nibwoz-media-cleanup' ),
-			'thumbs'   => __( 'Thumbnails job finished. See the report below.', 'nibwoz-media-cleanup' ),
+			'thumbs'   => __( 'Thumbnails job finished. See the results below.', 'nibwoz-media-cleanup' ),
 			'scanned'  => __( 'Scan finished.', 'nibwoz-media-cleanup' ),
 			/* translators: 1: number of files, 2: total size. */
 			'moved'    => sprintf( __( '%1$s files moved to quarantine (%2$s). Check the site, then restore or delete them.', 'nibwoz-media-cleanup' ), $count, $bytes ),
@@ -633,45 +633,110 @@ final class Admin {
 	 * Common checks of the AJAX endpoints.
 	 */
 	private static function screen_thumbs(): void {
-		$job     = Thumbs::job();
-		$running = 'running' === $job['state'];
-		$sizes   = Thumbs::sizes();
+		$job      = Thumbs::job();
+		$running  = 'running' === $job['state'];
+		$analysis = Thumbs::analysis();
+		$counts   = $analysis['sizes'];
 		self::page_head(
 			__( 'Thumbnails', 'nibwoz-media-cleanup' ),
 			__( 'Image sizes and thumbnails', 'nibwoz-media-cleanup' ),
-			__( 'Choose which sizes WordPress creates, recreate them for every image and fix image records. Runs in short steps while this screen is open.', 'nibwoz-media-cleanup' )
+			__( 'Analyze the sizes, choose which ones WordPress creates, recreate them for every image and fix image records. Runs in short steps while this screen is open.', 'nibwoz-media-cleanup' )
 		);
 		self::blockers_notice();
 		Ui::notice( 'warning', array( __( 'Back up the uploads folder before recreating with "Delete old thumbnails" on: deleted files do not go to quarantine and cannot be restored.', 'nibwoz-media-cleanup' ) ) );
 
+		// Analysis summary.
+		echo '<section class="nwz-card"><h3>' . esc_html__( 'Size analysis', 'nibwoz-media-cleanup' ) . '</h3>';
+		if ( ! $analysis['finished'] ) {
+			echo '<p class="nwzmc-intro">' . esc_html__( 'No analysis yet. "Analyze sizes" counts, for every size, the images that have it, the files on disk, the space they use, the files that appear in content and the missing files. Nothing is changed.', 'nibwoz-media-cleanup' ) . '</p>';
+		} else {
+			$sizes      = Thumbs::sizes();
+			$freeable   = array( 'files' => 0, 'bytes' => 0 );
+			$total      = array( 'files' => 0, 'bytes' => 0 );
+			$unregistered = array();
+			foreach ( $counts as $name => $row ) {
+				$total['files'] += $row['files'];
+				$total['bytes'] += $row['bytes'];
+				if ( ! isset( $sizes[ $name ] ) ) {
+					$unregistered[ $name ] = $row;
+				}
+				if ( ! isset( $sizes[ $name ] ) || ! $sizes[ $name ]['enabled'] ) {
+					$freeable['files'] += $row['files'] - $row['in_content'];
+					$freeable['bytes'] += $row['bytes'];
+				}
+			}
+			/* translators: %s: total size. */
+			$up_to = sprintf( __( 'up to %s', 'nibwoz-media-cleanup' ), size_format( $freeable['bytes'] ) ?: '0 B' );
+			Ui::dl(
+				array(
+					array( __( 'Analyzed', 'nibwoz-media-cleanup' ), esc_html( self::date( (int) $analysis['finished'] ) ) ),
+					array( __( 'Images', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $analysis['images'] ) ) ),
+					array( __( 'Thumbnail files', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( $total['files'] ) . ' · ' . ( size_format( $total['bytes'] ) ?: '0 B' ) ) ),
+					array( __( 'Missing files (fix with "Fix records only")', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) array_sum( wp_list_pluck( $counts, 'missing' ) ) ) ) ),
+					array( __( 'Files of switched-off or unregistered sizes', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( max( 0, $freeable['files'] ) ) . ' · ' . $up_to ) ),
+				)
+			);
+			if ( 'done' !== Scanner::job()['state'] ) {
+				echo '<p><small class="nwzmc-note">' . esc_html__( 'The "in content" numbers come from the scan: run a scan, then analyze again.', 'nibwoz-media-cleanup' ) . '</small></p>';
+			}
+			echo '<p><small class="nwzmc-note">' . esc_html__( 'Recreating with "Delete old thumbnails" frees the space of switched-off and unregistered sizes, except files that appear in content. A size used only by the theme templates does not appear in content: switch off only the sizes you know the site does not use.', 'nibwoz-media-cleanup' ) . '</small></p>';
+			if ( $unregistered ) {
+				echo '<h4>' . esc_html__( 'Sizes no longer registered', 'nibwoz-media-cleanup' ) . '</h4><p class="nwzmc-intro">' . esc_html__( 'Left by themes or plugins that were removed. Nothing creates them anymore.', 'nibwoz-media-cleanup' ) . '</p><ul class="nwz-list">';
+				foreach ( $unregistered as $name => $row ) {
+					echo '<li><strong>' . esc_html( (string) $name ) . '</strong> · ' . esc_html( self::size_counts( $row ) ) . '</li>';
+				}
+				echo '</ul>';
+			}
+		}
+		echo '</section>';
+
+		// Sizes, in blocks.
 		echo '<section class="nwz-card"><h3>' . esc_html__( 'Image sizes', 'nibwoz-media-cleanup' ) . '</h3>';
 		echo '<p class="nwzmc-intro">' . esc_html__( 'Sizes registered by WordPress, the theme and plugins. A size switched off is no longer created for new uploads or when recreating; the site then shows the nearest larger size. Switching off takes effect only while this plugin is active.', 'nibwoz-media-cleanup' ) . '</p>';
 		echo '<form id="nwzmc-sizes" data-nwz-settings method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="nwzmc_sizes">';
 		wp_nonce_field( 'nwzmc_sizes' );
-		echo '<div class="nwzmc-sizes">';
-		foreach ( $sizes as $name => $size ) {
-			/* translators: 1: width in pixels (0 = any), 2: height in pixels (0 = any). */
-			$help = sprintf( __( '%1$s × %2$s px', 'nibwoz-media-cleanup' ), $size['width'] ? number_format_i18n( $size['width'] ) : '∞', $size['height'] ? number_format_i18n( $size['height'] ) : '∞' );
-			$help .= $size['crop'] ? ' · ' . __( 'cropped', 'nibwoz-media-cleanup' ) : '';
-			if ( '' !== $size['same_as'] ) {
-				/* translators: %s: name of the size with the same dimensions. */
-				$help .= ' · ' . sprintf( __( 'repeats %s', 'nibwoz-media-cleanup' ), $size['same_as'] );
+		$titles = array(
+			'core'   => __( 'WordPress sizes', 'nibwoz-media-cleanup' ),
+			'small'  => __( 'Small: up to 300 px', 'nibwoz-media-cleanup' ),
+			'medium' => __( 'Medium: 301 to 800 px', 'nibwoz-media-cleanup' ),
+			'large'  => __( 'Large: 801 to 1,600 px', 'nibwoz-media-cleanup' ),
+			'xlarge' => __( 'Extra large: over 1,600 px', 'nibwoz-media-cleanup' ),
+		);
+		foreach ( Thumbs::blocks() as $block => $sizes ) {
+			$switchable = array_filter( $sizes, static fn( array $size ): bool => ! $size['locked'] );
+			echo '<fieldset class="nwzmc-block" data-nwzmc-block><legend>' . esc_html( $titles[ $block ] ) . '</legend>';
+			if ( count( $switchable ) > 1 ) {
+				$id = 'nwzmc-block-' . $block;
+				echo '<label class="nwzmc-block-all" for="' . esc_attr( $id ) . '"><input type="checkbox" id="' . esc_attr( $id ) . '" data-nwzmc-block-all> ' . esc_html__( 'Whole block', 'nibwoz-media-cleanup' ) . '</label>';
 			}
-			if ( $size['locked'] ) {
-				echo '<p class="nwzmc-size-locked"><strong>' . esc_html( $name ) . '</strong> <small>' . esc_html( $help . ' · ' . __( 'always created: the Media Library uses it', 'nibwoz-media-cleanup' ) ) . '</small></p>';
-				continue;
+			echo '<div class="nwzmc-sizes">';
+			foreach ( $sizes as $name => $size ) {
+				/* translators: 1: width in pixels (∞ = any), 2: height in pixels (∞ = any). */
+				$help = sprintf( __( '%1$s × %2$s px', 'nibwoz-media-cleanup' ), $size['width'] ? number_format_i18n( $size['width'] ) : '∞', $size['height'] ? number_format_i18n( $size['height'] ) : '∞' );
+				$help .= $size['crop'] ? ' · ' . __( 'cropped', 'nibwoz-media-cleanup' ) : '';
+				if ( '' !== $size['same_as'] ) {
+					/* translators: %s: name of the size with the same dimensions. */
+					$help .= ' · ' . sprintf( __( 'repeats %s', 'nibwoz-media-cleanup' ), $size['same_as'] );
+				}
+				if ( isset( $counts[ $name ] ) ) {
+					$help .= ' · ' . self::size_counts( $counts[ $name ] );
+				}
+				if ( $size['locked'] ) {
+					echo '<p class="nwzmc-size-locked"><strong>' . esc_html( (string) $name ) . '</strong> <small>' . esc_html( $help . ' · ' . __( 'always created: the Media Library uses it', 'nibwoz-media-cleanup' ) ) . '</small></p>';
+					continue;
+				}
+				Ui::toggle(
+					array(
+						'id'      => 'nwzmc-size-' . sanitize_html_class( (string) $name ),
+						'name'    => 'sizes[' . $name . ']',
+						'checked' => $size['enabled'],
+						'label'   => (string) $name,
+						'help'    => $help,
+					)
+				);
 			}
-			Ui::toggle(
-				array(
-					'id'      => 'nwzmc-size-' . sanitize_html_class( $name ),
-					'name'    => 'sizes[' . $name . ']',
-					'checked' => $size['enabled'],
-					'label'   => $name,
-					'help'    => $help,
-				)
-			);
+			echo '</div></fieldset>';
 		}
-		echo '</div>';
 		$repeated = Thumbs::repeated();
 		if ( $repeated ) {
 			/* translators: %s: list of size names. */
@@ -680,13 +745,27 @@ final class Admin {
 		}
 		echo '</form></section>';
 
-		echo '<section class="nwz-card"><h3>' . esc_html__( 'Recreate and fix', 'nibwoz-media-cleanup' ) . '</h3>';
+		// Jobs.
+		echo '<section class="nwz-card"><h3>' . esc_html__( 'Analyze, recreate and fix', 'nibwoz-media-cleanup' ) . '</h3>';
 		$percent = 'done' === $job['state'] ? 100 : ( $job['total'] ? (int) floor( 100 * $job['done'] / $job['total'] ) : 0 );
 		$status  = $running ? __( 'Stopped. Continue to finish.', 'nibwoz-media-cleanup' ) : ( 'done' === $job['state'] ? __( 'Finished.', 'nibwoz-media-cleanup' ) : __( 'Ready.', 'nibwoz-media-cleanup' ) );
 		/* translators: 1: images processed, 2: total images. */
-		$counts = sprintf( __( '%1$s of %2$s images processed.', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['done'] ), number_format_i18n( (int) $job['total'] ) );
-		echo '<div class="nwz-meter"><div class="nwz-meter-label"><strong data-nwzmc-tstatus>' . esc_html( $status ) . '</strong><span data-nwzmc-tcounts>' . esc_html( $counts ) . '</span></div>';
+		$progress = sprintf( __( '%1$s of %2$s images processed.', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['done'] ), number_format_i18n( (int) $job['total'] ) );
+		echo '<div class="nwz-meter"><div class="nwz-meter-label"><strong data-nwzmc-tstatus>' . esc_html( $status ) . '</strong><span data-nwzmc-tcounts>' . esc_html( $progress ) . '</span></div>';
 		echo '<div class="nwz-track" role="progressbar" aria-label="' . esc_attr__( 'Thumbnails progress', 'nibwoz-media-cleanup' ) . '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( (string) $percent ) . '" data-nwzmc-ttrack><span class="nwzmc-fill-' . esc_attr( (string) ( 5 * (int) round( $percent / 5 ) ) ) . '"></span></div></div>';
+		echo '<div class="nwz-grid-2">';
+		Ui::number(
+			array(
+				'id'    => 'nwzmc-workers',
+				'name'  => 'workers',
+				'value' => $running ? (int) $job['workers'] : Thumbs::workers(),
+				'min'   => 1,
+				'max'   => Thumbs::MAX_WORKERS,
+				'label' => __( 'Parallel threads', 'nibwoz-media-cleanup' ),
+				'help'  => __( 'Images processed at the same time. More threads finish sooner but load the server more; use 1 or 2 on shared hosting.', 'nibwoz-media-cleanup' ),
+				'unit'  => __( 'threads', 'nibwoz-media-cleanup' ),
+			)
+		);
 		Ui::toggle(
 			array(
 				'id'      => 'nwzmc-delete-old',
@@ -696,27 +775,28 @@ final class Admin {
 				'help'    => __( 'When recreating, deletes the files of sizes that are no longer created (removed or switched off). Files that appear in content are kept. Needs a current scan.', 'nibwoz-media-cleanup' ),
 			)
 		);
-		echo '<div class="nwz-actions">';
+		echo '</div><div class="nwz-actions">';
 		if ( $running ) {
-			echo '<button type="button" class="button button-primary" data-nwzmc-thumbs="step">' . self::icon( 'controls-play' ) . esc_html__( 'Continue', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
+			echo '<button type="button" class="button button-primary" data-nwzmc-thumbs="step" data-workers="' . esc_attr( (string) $job['workers'] ) . '">' . self::icon( 'controls-play' ) . esc_html__( 'Continue', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 		}
-		echo '<button type="button" class="button' . ( $running ? '' : ' button-primary' ) . '" data-nwzmc-thumbs="regenerate">' . self::icon( 'update' ) . esc_html__( 'Recreate thumbnails', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
+		echo '<button type="button" class="button' . ( $running ? '' : ' button-primary' ) . '" data-nwzmc-thumbs="analyze">' . self::icon( 'chart-bar' ) . esc_html__( 'Analyze sizes', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
+		echo '<button type="button" class="button" data-nwzmc-thumbs="regenerate">' . self::icon( 'update' ) . esc_html__( 'Recreate thumbnails', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 		echo '<button type="button" class="button" data-nwzmc-thumbs="repair">' . self::icon( 'admin-tools' ) . esc_html__( 'Fix records only', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
 		echo '<button type="button" class="button" data-nwzmc-thumbs="stop" hidden>' . self::icon( 'controls-pause' ) . esc_html__( 'Stop', 'nibwoz-media-cleanup' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon() returns escaped markup.
-		echo '</div><p><small class="nwzmc-note">' . esc_html__( '"Fix records only" removes from each image record the sizes whose files no longer exist; no file is created or deleted. After either job, run a new scan before moving files to quarantine.', 'nibwoz-media-cleanup' ) . '</small></p></section>';
+		echo '</div><p><small class="nwzmc-note">' . esc_html__( '"Fix records only" removes from each image record the sizes whose files no longer exist; no file is created or deleted. After recreating or fixing, run a new scan before moving files to quarantine.', 'nibwoz-media-cleanup' ) . '</small></p></section>';
 
-		if ( in_array( $job['state'], array( 'done', 'stopped' ), true ) ) {
+		if ( in_array( $job['state'], array( 'done', 'stopped' ), true ) && 'analyze' !== $job['mode'] ) {
 			echo '<section class="nwz-card"><h3>' . esc_html__( 'Last job', 'nibwoz-media-cleanup' ) . '</h3>';
 			Ui::dl(
 				array(
-					array( __( 'Finished', 'nibwoz-media-cleanup' ), self::date( (int) $job['finished'] ) ),
-					array( __( 'Job', 'nibwoz-media-cleanup' ), 'repair' === $job['mode'] ? __( 'Fix records only', 'nibwoz-media-cleanup' ) : __( 'Recreate thumbnails', 'nibwoz-media-cleanup' ) ),
-					array( __( 'Images processed', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['done'] ) . ' / ' . number_format_i18n( (int) $job['total'] ) ),
-					array( __( 'Images recreated', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['regenerated'] ) ),
-					array( __( 'Records fixed (sizes removed)', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['repaired'] ) ),
-					array( __( 'Old thumbnails deleted', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['deleted'] ) . ' · ' . ( size_format( (int) $job['freed'] ) ?: '0 B' ) ),
-					array( __( 'Kept: used in content', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['kept'] ) ),
-					array( __( 'Images with errors', 'nibwoz-media-cleanup' ), number_format_i18n( (int) $job['failed'] ) ),
+					array( __( 'Finished', 'nibwoz-media-cleanup' ), esc_html( self::date( (int) $job['finished'] ) ) ),
+					array( __( 'Job', 'nibwoz-media-cleanup' ), esc_html( 'repair' === $job['mode'] ? __( 'Fix records only', 'nibwoz-media-cleanup' ) : __( 'Recreate thumbnails', 'nibwoz-media-cleanup' ) ) ),
+					array( __( 'Images processed', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['done'] ) . ' / ' . number_format_i18n( (int) $job['total'] ) ) ),
+					array( __( 'Images recreated', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['regenerated'] ) ) ),
+					array( __( 'Records fixed (sizes removed)', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['repaired'] ) ) ),
+					array( __( 'Old thumbnails deleted', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['deleted'] ) . ' · ' . ( size_format( (int) $job['freed'] ) ?: '0 B' ) ) ),
+					array( __( 'Kept: used in content', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['kept'] ) ) ),
+					array( __( 'Images with errors', 'nibwoz-media-cleanup' ), esc_html( number_format_i18n( (int) $job['failed'] ) ) ),
 				)
 			);
 			if ( $job['errors'] ) {
@@ -728,6 +808,21 @@ final class Admin {
 			}
 			echo '</section>';
 		}
+	}
+
+	/**
+	 * One line with the analysis numbers of a size.
+	 *
+	 * @param array<string, int> $row Counts from the analysis.
+	 */
+	private static function size_counts( array $row ): string {
+		/* translators: 1: number of files, 2: total size, 3: files that appear in content. */
+		$text = sprintf( __( '%1$s files · %2$s · %3$s in content', 'nibwoz-media-cleanup' ), number_format_i18n( $row['files'] ), size_format( $row['bytes'] ) ?: '0 B', number_format_i18n( $row['in_content'] ) );
+		if ( $row['missing'] ) {
+			/* translators: %s: number of missing files. */
+			$text .= ' · ' . sprintf( __( '%s missing', 'nibwoz-media-cleanup' ), number_format_i18n( $row['missing'] ) );
+		}
+		return $text;
 	}
 
 	public static function save_sizes(): void {
@@ -753,42 +848,48 @@ final class Admin {
 	}
 
 	public static function ajax_thumbs(): void {
-		self::ajax_guard();
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in ajax_guard().
-		$op         = isset( $_POST['op'] ) ? sanitize_key( wp_unslash( $_POST['op'] ) ) : 'step';
-		$delete_old = ! empty( $_POST['delete_old'] );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in ajax_guard() below, before anything changes.
+		$op      = isset( $_POST['op'] ) ? sanitize_key( wp_unslash( $_POST['op'] ) ) : 'step';
+		$worker  = isset( $_POST['worker'] ) ? min( Thumbs::MAX_WORKERS - 1, absint( $_POST['worker'] ) ) : 0;
+		$workers = isset( $_POST['workers'] ) ? max( 1, min( Thumbs::MAX_WORKERS, absint( $_POST['workers'] ) ) ) : 1;
+		$delete  = ! empty( $_POST['delete_old'] );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$lock = 'step' === $op ? '_t' . $worker : '_t';
+		self::ajax_guard( $lock );
 		if ( 'stop' === $op ) {
 			Thumbs::stop();
-		} else {
-			if ( in_array( $op, array( 'regenerate', 'repair' ), true ) ) {
-				$blockers = Thumbs::blockers( 'regenerate' === $op && $delete_old );
-				if ( $blockers ) {
-					Core::unlock();
-					wp_send_json_error( array( 'message' => implode( ' ', array_unique( $blockers ) ) ) );
-				}
-				Thumbs::start( $op, $delete_old );
+		} elseif ( in_array( $op, array( 'regenerate', 'repair', 'analyze' ), true ) ) {
+			$blockers = 'analyze' === $op ? array() : Thumbs::blockers( 'regenerate' === $op && $delete );
+			if ( $blockers ) {
+				Core::unlock( $lock );
+				wp_send_json_error( array( 'message' => implode( ' ', array_unique( $blockers ) ) ) );
 			}
-			Thumbs::step();
+			$settings            = Core::settings();
+			$settings['workers'] = $workers;
+			update_option( 'nwzmc_settings', $settings, false );
+			Thumbs::start( $op, $delete, $workers );
+		} else {
+			Thumbs::step( $worker );
 		}
 		$job = Thumbs::job();
-		Core::unlock();
+		Core::unlock( $lock );
 		wp_send_json_success(
 			array(
-				'state' => $job['state'],
-				'done'  => 'running' !== $job['state'],
-				'count' => (int) $job['done'],
-				'total' => (int) $job['total'],
+				'state'   => $job['state'],
+				'done'    => 'running' !== $job['state'] || 'step' !== $op,
+				'count'   => (int) $job['done'],
+				'total'   => (int) $job['total'],
+				'workers' => (int) $job['workers'],
 			)
 		);
 	}
 
-	private static function ajax_guard(): void {
+	private static function ajax_guard( string $lock = '' ): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'nibwoz-media-cleanup' ) ), 403 );
 		}
 		check_ajax_referer( 'nwzmc_ajax', 'nonce' );
-		if ( ! Core::lock() ) {
+		if ( ! Core::lock( $lock ) ) {
 			wp_send_json_success( array( 'busy' => true ) );
 		}
 	}

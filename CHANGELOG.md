@@ -2,6 +2,12 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.2.0] - 2026-12-18
+### Added
+- Size analysis: for every size, the images that have it, the files on disk, the space they use, the files that appear in content and the missing files, plus the sizes left by removed themes or plugins.
+- Image sizes grouped in blocks (WordPress sizes, then small, medium, large and extra large), each with a box that switches the whole block on or off; single switches still work.
+- Analyzing, recreating and fixing run in 1 to 4 parallel threads.
+
 ## [1.1.0] - 2026-12-18
 ### Added
 - Thumbnails screen: switch off unused or repeated image sizes, recreate the sizes of every image, optionally delete the files of sizes no longer created (files used in content are kept), and fix image records whose size files are missing.
@@ -57,6 +63,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.2.0]: ../../releases/tag/v1.2.0
 [1.1.0]: ../../releases/tag/v1.1.0
 [1.0.7]: ../../releases/tag/v1.0.7
 [1.0.6]: ../../releases/tag/v1.0.6

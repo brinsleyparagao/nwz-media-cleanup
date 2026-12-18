@@ -181,25 +181,74 @@
 	var deleteOld = root.querySelector('#nwzmc-delete-old');
 	var tStopping = false;
 
+	function thumbsPaint(data) {
+		var percent = data.total ? Math.min(100, Math.floor(100 * data.count / data.total)) : 100;
+		if (tTrack) {
+			tTrack.setAttribute('aria-valuenow', percent);
+			tTrack.firstElementChild.style.width = percent + '%';
+		}
+		if (tCounts) {
+			tCounts.textContent = format(t.thumbsProgress, [number.format(data.count), number.format(data.total)]);
+		}
+	}
+
+	/* Size blocks: one box marks or clears every switch of the block; it shows a mixed state when they differ. */
+	root.querySelectorAll('[data-nwzmc-block]').forEach(function (block) {
+		var all = block.querySelector('[data-nwzmc-block-all]');
+		var switches = block.querySelectorAll('.nwzmc-sizes input[type="checkbox"]');
+		if (!all) {
+			return;
+		}
+		function sync() {
+			var on = Array.prototype.filter.call(switches, function (box) { return box.checked; }).length;
+			all.checked = on === switches.length;
+			all.indeterminate = on > 0 && on < switches.length;
+		}
+		all.addEventListener('change', function () {
+			switches.forEach(function (box) {
+				if (box.checked !== all.checked) {
+					box.checked = all.checked;
+					box.dispatchEvent(new Event('change', { bubbles: true }));
+				}
+			});
+		});
+		switches.forEach(function (box) { box.addEventListener('change', sync); });
+		sync();
+	});
+
+	/* One loop per thread; each thread works on its own share of the images. */
+	function thumbsRun(workers) {
+		var threads = [];
+		for (var k = 0; k < workers; k++) {
+			threads.push(loop('nwzmc_thumbs', { op: 'step', worker: k }, function (data) {
+				thumbsPaint(data);
+				return { op: tStopping ? 'stop' : 'step', worker: this.worker };
+			}.bind({ worker: k })));
+		}
+		return Promise.all(threads);
+	}
+
 	root.querySelectorAll('[data-nwzmc-thumbs]:not([data-nwzmc-thumbs="stop"])').forEach(function (button) {
 		button.addEventListener('click', function () {
+			var op = button.getAttribute('data-nwzmc-thumbs');
+			var input = root.querySelector('#nwzmc-workers');
+			var workers = Math.max(1, Math.min(4, parseInt(input && input.value, 10) || 1));
 			tStopping = false;
 			busy(button, true);
 			root.querySelectorAll('[data-nwzmc-thumbs]').forEach(function (other) { other.disabled = other !== tStop; });
 			if (tStop) {
 				tStop.hidden = false;
 			}
-			var first = { op: button.getAttribute('data-nwzmc-thumbs'), delete_old: deleteOld && deleteOld.checked ? 1 : 0 };
-			loop('nwzmc_thumbs', first, function (data) {
-				var percent = data.total ? Math.floor(100 * data.count / data.total) : 100;
-				if (tTrack) {
-					tTrack.setAttribute('aria-valuenow', percent);
-					tTrack.firstElementChild.style.width = percent + '%';
-				}
-				if (tCounts) {
-					tCounts.textContent = format(t.thumbsProgress, [number.format(data.count), number.format(data.total)]);
-				}
-				return { op: tStopping ? 'stop' : 'step' };
+			var begin = op === 'step'
+				? Promise.resolve({ workers: parseInt(button.getAttribute('data-workers'), 10) || workers })
+				: post('nwzmc_thumbs', { op: op, workers: workers, delete_old: deleteOld && deleteOld.checked ? 1 : 0 }).then(function (reply) {
+					if (!reply || !reply.success || reply.data.busy) {
+						throw new Error(reply && reply.data && reply.data.message ? reply.data.message : (reply && reply.data && reply.data.busy ? t.busy : t.failed));
+					}
+					return reply.data;
+				});
+			begin.then(function (data) {
+				return thumbsRun(data.workers);
 			}).then(function () {
 				go(cfg.urls.thumbs, { nwzmc_notice: 'thumbs' });
 			}).catch(function (error) {
@@ -212,7 +261,7 @@
 
 	if (tStop) {
 		tStop.addEventListener('click', function () {
-			tStopping = true; /* The running loop sends "stop" on its next request. */
+			tStopping = true; /* Every running thread sends "stop" on its next request. */
 			busy(tStop, true);
 			if (tStatus) {
 				tStatus.textContent = t.thumbsStopped;
