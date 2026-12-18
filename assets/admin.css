@@ -116,3 +116,25 @@
 .nwz-ui .nwz-live-region[data-nwzmc-live]:not(:empty) {
 	margin: 0 0 16px;
 }
+
+/* Thumbnails: one switch per registered image size */
+.nwzmc .nwzmc-sizes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 12px 24px;
+	margin: 0 0 16px;
+}
+
+.nwzmc .nwzmc-size-locked {
+	margin: 0;
+}
+
+.nwzmc .nwzmc-size-locked small {
+	display: block;
+	color: var(--nwz-text-3);
+}
+
+/* Stop buttons stay hidden until a job runs (the kit gives buttons a display value). */
+.nwz-ui.nwzmc .button[hidden] {
+	display: none;
+}

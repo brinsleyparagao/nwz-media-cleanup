@@ -173,6 +173,53 @@
 		});
 	}
 
+	/* Thumbnails: recreate or fix records, step by step */
+	var tTrack = root.querySelector('[data-nwzmc-ttrack]');
+	var tStatus = root.querySelector('[data-nwzmc-tstatus]');
+	var tCounts = root.querySelector('[data-nwzmc-tcounts]');
+	var tStop = root.querySelector('[data-nwzmc-thumbs="stop"]');
+	var deleteOld = root.querySelector('#nwzmc-delete-old');
+	var tStopping = false;
+
+	root.querySelectorAll('[data-nwzmc-thumbs]:not([data-nwzmc-thumbs="stop"])').forEach(function (button) {
+		button.addEventListener('click', function () {
+			tStopping = false;
+			busy(button, true);
+			root.querySelectorAll('[data-nwzmc-thumbs]').forEach(function (other) { other.disabled = other !== tStop; });
+			if (tStop) {
+				tStop.hidden = false;
+			}
+			var first = { op: button.getAttribute('data-nwzmc-thumbs'), delete_old: deleteOld && deleteOld.checked ? 1 : 0 };
+			loop('nwzmc_thumbs', first, function (data) {
+				var percent = data.total ? Math.floor(100 * data.count / data.total) : 100;
+				if (tTrack) {
+					tTrack.setAttribute('aria-valuenow', percent);
+					tTrack.firstElementChild.style.width = percent + '%';
+				}
+				if (tCounts) {
+					tCounts.textContent = format(t.thumbsProgress, [number.format(data.count), number.format(data.total)]);
+				}
+				return { op: tStopping ? 'stop' : 'step' };
+			}).then(function () {
+				go(cfg.urls.thumbs, { nwzmc_notice: 'thumbs' });
+			}).catch(function (error) {
+				busy(button, false);
+				root.querySelectorAll('[data-nwzmc-thumbs]').forEach(function (other) { other.disabled = false; });
+				say(error.message, 'error');
+			});
+		});
+	});
+
+	if (tStop) {
+		tStop.addEventListener('click', function () {
+			tStopping = true; /* The running loop sends "stop" on its next request. */
+			busy(tStop, true);
+			if (tStatus) {
+				tStatus.textContent = t.thumbsStopped;
+			}
+		});
+	}
+
 	/* Results: selection and moves to quarantine */
 	var all = root.querySelector('[data-nwzmc-all]');
 	if (all) {

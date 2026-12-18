@@ -2,6 +2,13 @@
 
 All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` header of the plugin.
 
+## [1.1.0] - 2026-12-18
+### Added
+- Thumbnails screen: switch off unused or repeated image sizes, recreate the sizes of every image, optionally delete the files of sizes no longer created (files used in content are kept), and fix image records whose size files are missing.
+
+### Fixed
+- The Stop button on the Scan screen stays hidden until a scan runs.
+
 ## [1.0.7] - 2026-12-18
 ### Added
 - The All view of Results has a button that moves every orphan file to quarantine, on every page and of every type.
@@ -50,6 +57,7 @@ All notable changes to NIBWOZ Media Cleanup. Versions follow the `Version` heade
 - CSV export of the results.
 - English source strings with a bundled Brazilian Portuguese translation.
 
+[1.1.0]: ../../releases/tag/v1.1.0
 [1.0.7]: ../../releases/tag/v1.0.7
 [1.0.6]: ../../releases/tag/v1.0.6
 [1.0.5]: ../../releases/tag/v1.0.5

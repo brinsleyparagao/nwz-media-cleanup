@@ -14,6 +14,7 @@ Image converters and optimizers write extra files next to the originals: `photo.
 2. **Review**: orphan files are grouped as *converted copies*, *old sizes* or *unrelated files*, each tied to the registered image that explains it. The list can be exported as CSV.
 3. **Quarantine**: selected files move to a protected folder with a random name inside uploads. Each file is checked again (size and modification time) right before it moves.
 4. **Restore or delete**: after checking the site, restore a batch to its original place or delete it permanently.
+5. **Thumbnails** (separate screen): switch off unused or repeated image sizes, recreate the sizes of every image, optionally delete the files of sizes no longer created, and fix image records whose size files are missing.
 
 The screens are under **Tools > NWZ Media Cleanup**.
 
@@ -21,9 +22,10 @@ The screens are under **Tools > NWZ Media Cleanup**.
 
 - Moves are blocked on multisite, when the uploads folder is not writable, when WordPress cannot write files directly, while media is offloaded to external storage and when anything was uploaded or saved after the scan.
 - Converted copies cannot be moved while an image converter is active (EWWW Image Optimizer, WebP Express, ShortPixel, Imagify, Converter for Media, Smush, WP-Optimize, LiteSpeed Cache, TinyPNG, Robin and Optimole are detected).
+- Deleting old thumbnails needs a current scan and keeps every file that appears in content. Deleted thumbnails do not go to quarantine: back up the uploads folder first.
 - Folders other than the year/month folders (for example `elementor/` or plugin backups) are listed with their size and owner plugin, never changed.
 - The quarantine folder answers 403 to visitors on servers that read `.htaccess`, and has an empty `index.php`. Permanent deletion asks for an explicit confirmation.
-- Data: three tables (`{prefix}nwzmc_refs`, `{prefix}nwzmc_files`, `{prefix}nwzmc_quarantine`) and `nwzmc_*` options in the site database.
+- Data: three tables (`{prefix}nwzmc_refs`, `{prefix}nwzmc_files`, `{prefix}nwzmc_quarantine`) and `nwzmc_*` options in the site database. The switched-off sizes and the last thumbnails job are stored in the `nwzmc_settings` and `nwzmc_thumbs_job` options.
 - External requests: none. No telemetry, nothing is sent to NIBWOZ.
 - Deactivating keeps everything. Uninstalling deletes the plugin data only when **Delete all data on uninstall** is on (**Tools > NWZ Media Cleanup > About**). Quarantined files are never deleted by uninstalling, and their record is kept while files are held.
 - Source strings in English, with a bundled Brazilian Portuguese (pt_BR) translation and the POT file in `languages/`.
@@ -36,7 +38,7 @@ The screens are under **Tools > NWZ Media Cleanup**.
 | WordPress | 7.0 or later (tested up to 7.2) |
 | PHP | 8.3 or later |
 | Site type | Single site, multisite not supported |
-| Latest release | 1.0.7 |
+| Latest release | 1.1.0 |
 
 ## Installation
 
@@ -48,6 +50,7 @@ Main features:
 - **Resumable scan**: Media Library, content and files, without SSH or WP-CLI (**Tools > NWZ Media Cleanup > Scan**).
 - **Classified results**: converted copies, old sizes and unrelated files, with CSV export (**Tools > NWZ Media Cleanup > Results**).
 - **Quarantine**: move selected files, one type or every orphan file at once; restore or delete by batch (**Tools > NWZ Media Cleanup > Quarantine**).
+- **Thumbnails**: image sizes on or off, recreate, delete old sizes and fix records (**Tools > NWZ Media Cleanup > Thumbnails**).
 - **Safety checks**: active converters, media offload, file access and other folders in uploads (**Tools > NWZ Media Cleanup > Diagnostics**).
 
 ## License

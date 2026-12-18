@@ -33,7 +33,7 @@ final class Core {
 	 */
 	public static function settings(): array {
 		$saved = get_option( 'nwzmc_settings', array() );
-		return array_replace( array( 'uninstall_cleanup' => 0 ), is_array( $saved ) ? $saved : array() );
+		return array_replace( array( 'uninstall_cleanup' => 0, 'disabled_sizes' => array() ), is_array( $saved ) ? $saved : array() );
 	}
 
 	/**
@@ -72,7 +72,8 @@ final class Core {
 		global $wpdb;
 		// Attachments (new uploads or deletions) and saved content; oEmbed caches and revisions change on their own and are left out.
 		$row = $wpdb->get_row( "SELECT MAX(CASE WHEN post_type = 'attachment' THEN ID END) AS max_id, SUM(post_type = 'attachment') AS attachments, MAX(CASE WHEN post_type NOT IN ('attachment','revision','oembed_cache') AND post_status <> 'auto-draft' THEN post_modified_gmt END) AS modified FROM {$wpdb->posts}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live state check; a cached value would hide new uploads and edits.
-		return $row ? md5( $row->max_id . '|' . $row->attachments . '|' . $row->modified ) : '';
+		$thumbs = (int) get_option( 'nwzmc_thumbs_at', 0 ); // Set when thumbnails were recreated or deleted.
+		return $row ? md5( $row->max_id . '|' . $row->attachments . '|' . $row->modified . ( $thumbs ? '|' . $thumbs : '' ) ) : '';
 	}
 
 	/**
@@ -142,6 +143,7 @@ final class Core {
 		if ( self::SCHEMA !== get_option( 'nwzmc_schema' ) ) {
 			self::install();
 		}
+		Thumbs::boot();
 		if ( is_admin() ) {
 			Admin::boot();
 		}
