@@ -47,4 +47,11 @@ jobs:
           echo "SLUG=$slug" >> "$GITHUB_ENV"
 
       - name: Publish release
-        run: gh release create "$TAG" "$SLUG.zip" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file notes.md --latest
+        run: |
+          # A release created by hand for this tag is completed instead of failing.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file notes.md --draft=false --latest
+            gh release upload "$TAG" "$SLUG.zip" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$SLUG.zip" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file notes.md --latest
+          fi
